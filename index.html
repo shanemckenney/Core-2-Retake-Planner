@@ -1,4 +1,4 @@
-index-v2.html
+index.html
 100%
 <!DOCTYPE html>
 <html lang="en">
@@ -671,11 +671,11 @@ textarea { min-height: 95px; font-family: var(--mono); font-size: 12.5px; resize
    1. EXAM CATALOG (5 CompTIA Exams — lazy-loads data/{examId}.json)
    ============================================================ */
 const EXAMS = {
-  "aplus-1201": { name: "CompTIA A+ Core 1 (220-1201)", pass: 675, domains: { "1":"Mobile Devices (13%)", "2":"Networking (23%)", "3":"Hardware (25%)", "4":"Virtualization & Cloud (11%)", "5":"Troubleshooting (28%)" }, weights: { "1":13,"2":23,"3":25,"4":11,"5":28 } },
-  "aplus-1202": { name: "CompTIA A+ Core 2 (220-1202)", pass: 700, domains: { "1":"Operating Systems (28%)", "2":"Security (28%)", "3":"Software Troubleshooting (23%)", "4":"Operational Procedures (21%)" }, weights: { "1":28,"2":28,"3":23,"4":21 } },
-  "netplus":    { name: "CompTIA Network+ (N10-009)",   pass: 720, domains: { "1":"Networking Concepts (23%)", "2":"Network Implementation (20%)", "3":"Network Operations (19%)", "4":"Network Security (14%)", "5":"Network Troubleshooting (24%)" }, weights: { "1":23,"2":20,"3":19,"4":14,"5":24 } },
-  "secplus":    { name: "CompTIA Security+ (SY0-701)",  pass: 750, domains: { "1":"General Security Concepts (12%)", "2":"Threats, Vulns & Mitigations (22%)", "3":"Security Architecture (18%)", "4":"Security Operations (28%)", "5":"Security Program Mgmt (20%)" }, weights: { "1":12,"2":22,"3":18,"4":28,"5":20 } },
-  "cysa":       { name: "CompTIA CySA+ (CS0-003)",      pass: 750, domains: { "1":"Security Operations (33%)", "2":"Vulnerability Management (30%)", "3":"Incident Response (20%)", "4":"Reporting & Comm (17%)" }, weights: { "1":33,"2":30,"3":20,"4":17 } }
+  "aplus-1201": { name: "CompTIA A+ Core 1 (220-1201)", pass: 675, simUrl: "https://shanemckenney.github.io/A-Plus-Core-1-Simulations/", domains: { "1":"Mobile Devices (13%)", "2":"Networking (23%)", "3":"Hardware (25%)", "4":"Virtualization & Cloud (11%)", "5":"Troubleshooting (28%)" }, weights: { "1":13,"2":23,"3":25,"4":11,"5":28 } },
+  "aplus-1202": { name: "CompTIA A+ Core 2 (220-1202)", pass: 700, simUrl: "https://shanemckenney.github.io/A-Plus-Core-2-Simulations/", domains: { "1":"Operating Systems (28%)", "2":"Security (28%)", "3":"Software Troubleshooting (23%)", "4":"Operational Procedures (21%)" }, weights: { "1":28,"2":28,"3":23,"4":21 } },
+  "netplus":    { name: "CompTIA Network+ (N10-009)",   pass: 720, simUrl: "", domains: { "1":"Networking Concepts (23%)", "2":"Network Implementation (20%)", "3":"Network Operations (19%)", "4":"Network Security (14%)", "5":"Network Troubleshooting (24%)" }, weights: { "1":23,"2":20,"3":19,"4":14,"5":24 } },
+  "secplus":    { name: "CompTIA Security+ (SY0-701)",  pass: 750, simUrl: "", domains: { "1":"General Security Concepts (12%)", "2":"Threats, Vulns & Mitigations (22%)", "3":"Security Architecture (18%)", "4":"Security Operations (28%)", "5":"Security Program Mgmt (20%)" }, weights: { "1":12,"2":22,"3":18,"4":28,"5":20 } },
+  "cysa":       { name: "CompTIA CySA+ (CS0-003)",      pass: 750, simUrl: "", domains: { "1":"Security Operations (33%)", "2":"Vulnerability Management (30%)", "3":"Incident Response (20%)", "4":"Reporting & Comm (17%)" }, weights: { "1":33,"2":30,"3":20,"4":17 } }
 };
 
 /* ============================================================
@@ -1449,22 +1449,22 @@ function finishPractice() {
    11. PBQ LABS
    ============================================================ */
 function renderLabs() {
-  const labs = DATA.labs || [];
-  $("labs-list").innerHTML = labs.map(l => {
-    const matchFric = S.plan && S.plan.frictions.includes(l.fric);
-    return `
-      <div class="obj-row">
-        <div class="frow" style="justify-content:space-between;">
-          <div>
-            <b>${esc(l.name)}</b>
-            ${matchFric ? '<span class="pill bad" style="margin-left:8px;">AAR Priority</span>' : ''}
-            <div class="small muted">Objectives: ${l.objs.join(", ")} · ${esc(l.note)}</div>
-          </div>
-          <a class="btn sm" href="${esc(l.url)}" target="_blank" rel="noopener">Open Lab ↗</a>
+  const examId = (S.plan && S.plan.exam) ? S.plan.exam : "aplus-1202";
+  const meta = EXAMS[examId] || EXAMS["aplus-1202"];
+  const url = meta.simUrl || "https://shanemckenney.github.io/A-Plus-Core-2-Simulations/";
+  const hasCliFric = S.plan && S.plan.frictions && S.plan.frictions.includes("cli");
+  $("labs-list").innerHTML = `
+    <div class="banner ${hasCliFric ? 'warn' : 'ok'}" style="margin-bottom:0;">
+      <div class="frow" style="justify-content:space-between;align-items:center;">
+        <div>
+          <strong style="font-size:16px;">${esc(meta.name)} — PBQ Simulations Hub</strong>
+          ${hasCliFric ? '<span class="pill bad" style="margin-left:8px;">AAR Priority: CLI</span>' : ''}
+          <p class="small muted" style="margin:6px 0 0;">Open the main simulations page and practice the hands-on labs that match your missed objectives${hasCliFric ? ' (remember to type <code>help</code> or <code>/?</code> first in any CLI prompt)' : ''}.</p>
         </div>
+        <a class="btn" href="${esc(url)}" target="_blank" rel="noopener">Open PBQ Simulations ↗</a>
       </div>
-    `;
-  }).join("");
+    </div>
+  `;
 }
 
 /* ============================================================
@@ -1558,4 +1558,4 @@ $("btn-preview-student").onclick = async () => {
 </script>
 </body>
 </html>
-Displaying index-v2.html.
+Displaying index.html.
