@@ -1,0 +1,1558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CompTIA Retake Ops Hub — CWP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: dark light;
+  --bg: #0b1220;
+  --surface: #131b2e;
+  --surface-2: #0f1626;
+  --line: #243044;
+  --ink: #e8e6df;
+  --muted: #8b96ab;
+  --acc: #e2892f;
+  --acc-soft: rgba(226, 137, 47, 0.14);
+  --acc-ink: #1a1206;
+  --ok: #5fd08f;
+  --ok-bg: rgba(95, 208, 143, 0.13);
+  --bad: #ff7b72;
+  --bad-bg: rgba(255, 123, 114, 0.14);
+  --navy: #1b365d;
+  --sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --mono: 'Space Mono', ui-monospace, Menlo, Consolas, monospace;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f4f6f8;
+  --surface: #ffffff;
+  --surface-2: #f1f3f6;
+  --line: #d4dce6;
+  --ink: #141920;
+  --muted: #526071;
+  --acc: #c44a12;
+  --acc-soft: rgba(196, 74, 18, 0.10);
+  --acc-ink: #ffffff;
+  --ok: #156d3f;
+  --ok-bg: #e6f4ec;
+  --bad: #b42318;
+  --bad-bg: #fdecec;
+}
+* { box-sizing: border-box; min-width: 0; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.55 var(--sans);
+}
+body.dys {
+  font-family: "OpenDyslexic", "Comic Sans MS", Verdana, sans-serif;
+  letter-spacing: 0.03em;
+  word-spacing: 0.1em;
+  line-height: 1.7;
+}
+.mono { font-family: var(--mono); }
+button, input, select, textarea { font: inherit; }
+
+/* TOPBAR */
+.topbar {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 60;
+}
+.topbar-in {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 10px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.brand-btn {
+  all: unset;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.brand-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: var(--acc);
+  color: var(--acc-ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 13px;
+}
+.brand-name { font-family: var(--mono); font-weight: 700; font-size: 14px; letter-spacing: 0.5px; }
+.brand-sub { font-size: 12px; color: var(--muted); }
+.nav-links { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.nav-btn {
+  all: unset;
+  cursor: pointer;
+  padding: 7px 11px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  border: 1px solid transparent;
+}
+.nav-btn:hover { color: var(--ink); background: var(--surface-2); }
+.nav-btn[aria-current="page"] { color: var(--acc); background: var(--acc-soft); border-color: var(--acc); }
+.dys-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--muted);
+  padding: 5px 8px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+/* LAYOUT */
+.wrap { max-width: 1040px; margin: 0 auto; padding: 24px 16px 80px; }
+.view { display: none; }
+.view.active { display: block; }
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 16px;
+}
+.card h2 { margin: 0 0 8px; font-size: 20px; }
+.card h3 { margin: 16px 0 8px; font-size: 15px; }
+.muted { color: var(--muted); }
+.small { font-size: 13px; }
+.frow { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+
+/* FORMS & BUTTONS */
+label.f { display: block; font-size: 12.5px; color: var(--muted); margin-bottom: 5px; font-weight: 600; }
+input[type=text], input[type=number], input[type=date], select, textarea {
+  width: 100%;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  padding: 9px 12px;
+  border-radius: 7px;
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+textarea { min-height: 95px; font-family: var(--mono); font-size: 12.5px; resize: vertical; }
+.btn {
+  all: unset;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 16px;
+  border-radius: 7px;
+  background: var(--acc);
+  color: var(--acc-ink);
+  font-weight: 700;
+  font-size: 13.5px;
+  cursor: pointer;
+}
+.btn:hover:not(:disabled) { filter: brightness(1.08); }
+.btn:disabled { opacity: 0.42; cursor: not-allowed; }
+.btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+.btn.ghost:hover:not(:disabled) { border-color: var(--acc); color: var(--acc); }
+.btn.sm { padding: 6px 11px; font-size: 12.5px; }
+.btn.danger { background: var(--bad); color: #fff; }
+
+/* CHIPS & BADGES */
+.chk-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px; margin-bottom: 12px; }
+.chk-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 8px 10px;
+  font-size: 13px;
+  cursor: pointer;
+}
+.chk-item input { margin-top: 3px; accent-color: var(--acc); }
+.pill {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+  text-transform: uppercase;
+}
+.pill.acc { background: var(--acc-soft); color: var(--acc); border: 1px solid var(--acc); }
+.pill.ok { background: var(--ok-bg); color: var(--ok); border: 1px solid var(--ok); }
+.pill.bad { background: var(--bad-bg); color: var(--bad); border: 1px solid var(--bad); }
+
+/* BANNERS & ROE */
+.banner {
+  border-radius: 9px;
+  padding: 14px 16px;
+  margin-bottom: 16px;
+  border: 1px solid var(--line);
+}
+.banner.warn { background: var(--acc-soft); border-color: var(--acc); }
+.banner.danger { background: var(--bad-bg); border-color: var(--bad); }
+.banner.ok { background: var(--ok-bg); border-color: var(--ok); }
+.roe-list { margin: 8px 0 0; padding-left: 18px; }
+.roe-list li { margin-bottom: 5px; font-size: 13.5px; }
+
+/* COUNTDOWN & DASHBOARD */
+.hero-bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 16px;
+  margin-bottom: 16px;
+}
+@media(max-width: 720px) { .hero-bar { grid-template-columns: 1fr; } }
+.countdown-box {
+  background: linear-gradient(180deg, var(--surface) 0%, var(--surface-2) 100%);
+  border: 1px solid var(--acc);
+  border-radius: 10px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.cd-num { font-family: var(--mono); font-size: 42px; font-weight: 700; color: var(--acc); line-height: 1; }
+
+/* ACCORDION DAYS */
+.day-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  margin-bottom: 10px;
+  overflow: hidden;
+}
+.day-card.today { border-color: var(--acc); }
+.day-card.done { border-color: var(--ok); }
+.day-card.locked { opacity: 0.55; }
+.day-head {
+  padding: 14px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  gap: 10px;
+}
+.day-body { padding: 0 16px 16px; border-top: 1px solid var(--line); }
+.obj-row {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.obj-row:last-child { border-bottom: none; }
+.tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.tag {
+  font-size: 12px;
+  padding: 3px 8px;
+  border-radius: 5px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+}
+
+/* TRAINING RANGE: ACRONYMS, MIX-UPS, CLUE */
+.board { display: grid; grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.5fr); gap: 10px; }
+.col { display: grid; gap: 8px; align-content: start; }
+.tile {
+  all: unset;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 2px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface-2);
+  cursor: pointer;
+  font-size: 14px;
+}
+.tile.a { text-align: center; font-family: var(--mono); font-weight: 700; font-size: 17px; }
+.tile.sel { border-color: var(--acc); background: var(--acc-soft); }
+.tile.done { border-color: var(--ok); background: var(--ok-bg); color: var(--ok); cursor: default; }
+.tile.miss { border-color: var(--bad); background: var(--bad-bg); }
+.opt-btn {
+  all: unset;
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  padding: 11px 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface-2);
+  margin-bottom: 8px;
+  cursor: pointer;
+  font-size: 14px;
+}
+.opt-btn:hover:not(:disabled) { border-color: var(--acc); }
+.opt-btn.ok { border-color: var(--ok); background: var(--ok-bg); color: var(--ok); font-weight: 700; }
+.opt-btn.bad { border-color: var(--bad); background: var(--bad-bg); color: var(--bad); }
+
+/* CLINICAL ONVUE PRACTICE UI */
+.onvue {
+  background: #ffffff;
+  color: #141920;
+  border: 2px solid #9fb0c4;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.onvue-head {
+  background: var(--navy);
+  color: #ffffff;
+  padding: 12px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.onvue-bar {
+  background: #eef2f7;
+  border-bottom: 1px solid #cbd5e1;
+  padding: 8px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 13px;
+  color: #334155;
+}
+.onvue-body { padding: 20px; }
+.onvue-opt {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 11px 13px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  margin-bottom: 8px;
+  cursor: pointer;
+  background: #ffffff;
+}
+.onvue-opt.selected { border: 2px solid var(--navy); background: #eff6ff; }
+.onvue-opt.struck .otxt { text-decoration: line-through; color: #94a3b8; }
+.onvue-opt.correct { border: 2px solid #15803d; background: #ecfdf5; }
+.onvue-opt.wrong { border: 2px solid #b91c1c; background: #fef2f2; }
+.strike-btn {
+  all: unset;
+  font-size: 11.5px;
+  padding: 2px 7px;
+  border: 1px solid #94a3b8;
+  border-radius: 4px;
+  color: #475569;
+  cursor: pointer;
+  margin-left: auto;
+}
+.onvue-foot {
+  background: var(--navy);
+  color: #ffffff;
+  padding: 10px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ov-btn {
+  all: unset;
+  padding: 7px 14px;
+  border-radius: 6px;
+  background: #ffffff;
+  color: var(--navy);
+  font-weight: 700;
+  font-size: 13.5px;
+  cursor: pointer;
+}
+.ov-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.ov-btn.sec { background: transparent; color: #ffffff; border: 1px solid rgba(255,255,255,0.5); }
+
+.prow { display: grid; grid-template-columns: 11em 1fr 4.5em; gap: 10px; align-items: center; font-size: 13px; margin: 6px 0; }
+.ptrack { height: 10px; background: var(--line); border-radius: 5px; overflow: hidden; }
+.ptrack i { display: block; height: 100%; background: var(--ok); }
+
+@media print {
+  .topbar, .no-print { display: none !important; }
+  body { background: #fff; color: #000; }
+  .card, .day-card, .countdown-box { background: #fff; color: #000; border: 1px solid #999; }
+  .day-body { display: block !important; }
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <button class="brand-btn" data-nav="plan">
+      <div class="brand-mark">CWP</div>
+      <div>
+        <div class="brand-name">RETAKE OPS HUB</div>
+        <div class="brand-sub" id="hdr-sub">CompTIA Rapid Re-Attack Planner</div>
+      </div>
+    </button>
+    <nav class="nav-links">
+      <button class="nav-btn" data-nav="plan" aria-current="page">Mission Plan</button>
+      <button class="nav-btn" data-nav="acronyms">Acronyms</button>
+      <button class="nav-btn" data-nav="drills">Mix-Ups &amp; Clues</button>
+      <button class="nav-btn" data-nav="practice">OnVUE Practice</button>
+      <button class="nav-btn" data-nav="labs">PBQ Labs</button>
+      <button class="nav-btn" id="btn-instructor" data-nav="instructor" style="display:none;border:1px dashed var(--acc);color:var(--acc)">Instructor Intake</button>
+      <button class="nav-btn" id="themeToggle" type="button" style="border:1px solid var(--line)">Theme</button>
+      <label class="dys-toggle"><input type="checkbox" id="dysToggle"> Dyslexia</label>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- ==================== VIEW: MISSION PLAN ==================== -->
+<section id="view-plan" class="view active">
+  <div id="plan-setup" style="display:none;">
+    <div class="card">
+      <h2>Build Your Retake Plan</h2>
+      <p class="muted small">Enter your exam details, AAR execution notes, and paste the missed objectives from your CompTIA Score Report. Your plan saves locally on this device.</p>
+      <div class="grid-2">
+        <div>
+          <label class="f" for="f-name">Student Name</label>
+          <input type="text" id="f-name" placeholder="First Last">
+        </div>
+        <div>
+          <label class="f" for="f-exam">CompTIA Exam</label>
+          <select id="f-exam">
+            <option value="aplus-1201">A+ Core 1 (220-1201) — Pass: 675</option>
+            <option value="aplus-1202" selected>A+ Core 2 (220-1202) — Pass: 700</option>
+            <option value="netplus">Network+ (N10-009) — Pass: 720</option>
+            <option value="secplus">Security+ (SY0-701) — Pass: 750</option>
+            <option value="cysa">CySA+ (CS0-003) — Pass: 750</option>
+          </select>
+        </div>
+        <div>
+          <label class="f" for="f-score">Score Received</label>
+          <input type="number" id="f-score" placeholder="e.g. 519" min="100" max="900">
+        </div>
+        <div>
+          <label class="f" for="f-retake">Planned Retake Date</label>
+          <input type="date" id="f-retake">
+        </div>
+        <div>
+          <label class="f" for="f-attempt">Attempt Failed</label>
+          <select id="f-attempt">
+            <option value="1">1st Attempt (No CompTIA wait)</option>
+            <option value="2">2nd+ Attempt (Mandatory 14-day cooldown)</option>
+          </select>
+        </div>
+        <div>
+          <label class="f" for="f-timeleft">Time Remaining on Exam (minutes)</label>
+          <input type="number" id="f-timeleft" placeholder="e.g. 40" min="0" max="165">
+        </div>
+      </div>
+
+      <h3>AAR Execution &amp; Friction Audit</h3>
+      <div class="grid-2">
+        <div>
+          <label class="f" for="f-pbq">PBQ Strategy Used</label>
+          <select id="f-pbq">
+            <option value="skipped">Flagged and skipped PBQs for the end</option>
+            <option value="first">Did PBQs first</option>
+            <option value="stuck">Got stuck on a PBQ and lost time</option>
+          </select>
+        </div>
+        <div>
+          <label class="f" for="f-env">Testing Environment</label>
+          <select id="f-env">
+            <option value="OnVUE">Online (OnVUE)</option>
+            <option value="Center">Pearson VUE Testing Center</option>
+          </select>
+        </div>
+      </div>
+      <label class="f">Friction Areas Checked on AAR</label>
+      <div class="chk-grid" id="f-frictions">
+        <label class="chk-item"><input type="checkbox" value="cli"> <span><b>CLI / Terminal PBQ</b><br><span class="muted small">Forgot syntax / didn't use help</span></span></label>
+        <label class="chk-item"><input type="checkbox" value="gui"> <span><b>GUI / Config PBQ</b><br><span class="muted small">Firewall, router, OS settings</span></span></label>
+        <label class="chk-item"><input type="checkbox" value="acronyms"> <span><b>Acronym / Vocab Trap</b><br><span class="muted small">Froze on CompTIA phrasing</span></span></label>
+        <label class="chk-item"><input type="checkbox" value="qualifiers"> <span><b>Qualifier Fatigue</b><br><span class="muted small">Misread BEST / FIRST / LEAST</span></span></label>
+        <label class="chk-item"><input type="checkbox" value="realworld"> <span><b>Real-World vs CompTIA</b><br><span class="muted small">Argued with the question</span></span></label>
+        <label class="chk-item"><input type="checkbox" value="content"> <span><b>Content Gap</b><br><span class="muted small">Missed core objectives</span></span></label>
+      </div>
+
+      <h3>Missed Objectives (From Score Report)</h3>
+      <label class="f" for="f-paste">Paste Score Report text or objective numbers (e.g. 1.4, 1.5, 2.11)</label>
+      <textarea id="f-paste" placeholder="Paste directly from your CompTIA Score Report PDF/screenshot OCR..."></textarea>
+      <div class="frow" style="margin-bottom:12px;">
+        <button type="button" class="btn ghost sm" id="btn-parse">Match Objectives</button>
+        <span id="parse-status" class="small muted"></span>
+      </div>
+      <div id="setup-obj-list" class="chk-grid"></div>
+
+      <div class="frow" style="margin-top:16px;">
+        <button class="btn" id="btn-build">Build Retake Plan</button>
+        <span id="setup-err" class="small" style="color:var(--bad);font-weight:700;"></span>
+      </div>
+    </div>
+  </div>
+
+  <div id="plan-dashboard" style="display:none;">
+    <div id="dash-banners"></div>
+    <div class="hero-bar">
+      <div class="countdown-box" id="dash-countdown"></div>
+      <div class="card" style="margin-bottom:0;" id="dash-readiness"></div>
+    </div>
+    <div class="card" id="dash-roe"></div>
+    <div id="dash-days"></div>
+    <div id="dash-appendix"></div>
+
+    <div class="card no-print">
+      <h3>Plan Tools &amp; Sync</h3>
+      <div class="frow">
+        <button class="btn sm" onclick="window.print()">Print / Save PDF</button>
+        <button class="btn ghost sm" id="btn-ics">Export Calendar (.ics)</button>
+        <button class="btn ghost sm" id="btn-copy-report">Copy Readiness Report for Instructor</button>
+        <button class="btn ghost sm" id="btn-edit-plan">Edit Plan</button>
+        <button class="btn ghost sm" id="btn-sync-copy">Copy Progress Code</button>
+        <button class="btn ghost sm" id="btn-sync-load">Load Progress Code</button>
+        <button class="btn ghost sm" id="btn-clear" style="color:var(--bad);border-color:var(--bad);margin-left:auto;">Clear Data</button>
+      </div>
+      <textarea id="sync-area" style="display:none;margin-top:10px;" placeholder="Progress code or instructor report appears here..."></textarea>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== VIEW: ACRONYMS ==================== -->
+<section id="view-acronyms" class="view">
+  <div class="card">
+    <div class="frow" style="justify-content:space-between;margin-bottom:10px;">
+      <div>
+        <h2 style="margin:0;">Acronym Match</h2>
+        <p class="muted small" style="margin:2px 0 0;">Tap an acronym on the left, then its match on the right.</p>
+      </div>
+      <div class="frow">
+        <button class="btn ghost sm" data-amode="u" id="amode-u">Understand</button>
+        <button class="btn sm" data-amode="s" id="amode-s">Spot It (Exam)</button>
+        <button class="btn ghost sm" id="btn-acr-new">New Round</button>
+      </div>
+    </div>
+    <div class="board">
+      <div class="col" id="acr-left"></div>
+      <div class="col" id="acr-right"></div>
+    </div>
+    <div id="acr-fb" class="banner" style="margin-top:14px;margin-bottom:0;">Select a pair to begin.</div>
+  </div>
+</section>
+
+<!-- ==================== VIEW: DRILLS (MIX-UPS & FIND THE CLUE) ==================== -->
+<section id="view-drills" class="view">
+  <div class="frow" style="margin-bottom:14px;">
+    <button class="btn" id="tab-clue">Find the Clue (Pacing &amp; Qualifiers)</button>
+    <button class="btn ghost" id="tab-mix">Mix-Ups (Look-Alikes)</button>
+  </div>
+  <div id="drill-mount"></div>
+</section>
+
+<!-- ==================== VIEW: ONVUE PRACTICE ==================== -->
+<section id="view-practice" class="view">
+  <div id="prac-setup" class="card">
+    <h2>OnVUE Practice Engine</h2>
+    <p class="muted small">Questions are filtered to your missed objectives first. Coach Mode shows why every option is right or wrong.</p>
+    <div class="grid-3" style="margin-bottom:14px;">
+      <div>
+        <label class="f" for="p-filter">Question Pool</label>
+        <select id="p-filter">
+          <option value="missed">My Missed Objectives First</option>
+          <option value="all">All Exam Objectives</option>
+        </select>
+      </div>
+      <div>
+        <label class="f" for="p-mode">Mode</label>
+        <select id="p-mode">
+          <option value="coach">Coach Mode (Immediate Feedback)</option>
+          <option value="timed">Timed Exam Mode (1 min/Q)</option>
+        </select>
+      </div>
+      <div>
+        <label class="f" for="p-brake">Pacing Brake (2-Strike Rule)</label>
+        <select id="p-brake">
+          <option value="auto">Auto (On if AAR flagged rushing)</option>
+          <option value="on">Always On</option>
+          <option value="off">Off</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn" id="btn-start-prac">Start Practice Session</button>
+  </div>
+  <div id="prac-live" style="display:none;"></div>
+  <div id="prac-results" style="display:none;"></div>
+</section>
+
+<!-- ==================== VIEW: PBQ LABS ==================== -->
+<section id="view-labs" class="view">
+  <div class="card">
+    <h2>Hands-On PBQ Labs</h2>
+    <p class="muted small">Labs are prioritized based on your AAR PBQ Skill Friction check and missed objectives.</p>
+    <div id="labs-list"></div>
+  </div>
+</section>
+
+<!-- ==================== VIEW: INSTRUCTOR INTAKE ==================== -->
+<section id="view-instructor" class="view">
+  <div class="card">
+    <div class="frow" style="justify-content:space-between;">
+      <div>
+        <span class="pill acc">Instructor Mode</span>
+        <h2 style="margin:6px 0 4px;">AAR-to-Planner Link Generator</h2>
+        <p class="muted small" style="margin:0;">Paste a student's AAR details + Score Report once. Generate a single pre-loaded URL to send them—zero manual clicking required on their end.</p>
+      </div>
+      <button class="btn ghost sm" id="btn-load-juan">Load Juan's Demo (Core 2 · 519)</button>
+    </div>
+    <hr style="border:0;border-top:1px solid var(--line);margin:14px 0;">
+    <div class="grid-3">
+      <div><label class="f">Student Name</label><input type="text" id="i-name" placeholder="Juan Ramon"></div>
+      <div><label class="f">Exam</label>
+        <select id="i-exam">
+          <option value="aplus-1201">A+ Core 1 (220-1201)</option>
+          <option value="aplus-1202" selected>A+ Core 2 (220-1202)</option>
+          <option value="netplus">Network+ (N10-009)</option>
+          <option value="secplus">Security+ (SY0-701)</option>
+          <option value="cysa">CySA+ (CS0-003)</option>
+        </select>
+      </div>
+      <div><label class="f">Score</label><input type="number" id="i-score" placeholder="519"></div>
+      <div><label class="f">Retake Date</label><input type="date" id="i-retake"></div>
+      <div><label class="f">Attempt #</label>
+        <select id="i-attempt"><option value="1">1st Fail</option><option value="2">2nd+ Fail (14-Day Wait)</option></select>
+      </div>
+      <div><label class="f">Time Remaining (min)</label><input type="number" id="i-timeleft" placeholder="40"></div>
+      <div><label class="f">PBQ Strategy</label>
+        <select id="i-pbq"><option value="skipped">Skipped PBQs first</option><option value="first">Did PBQs first</option><option value="stuck">Got stuck on PBQs</option></select>
+      </div>
+      <div><label class="f">Environment</label>
+        <select id="i-env"><option value="OnVUE">OnVUE</option><option value="Center">Testing Center</option></select>
+      </div>
+      <div><label class="f">AAR Frictions (comma-sep)</label><input type="text" id="i-fric" placeholder="cli, acronyms"></div>
+    </div>
+    <label class="f">Paste Raw Score Report Text (auto-extracts objective numbers)</label>
+    <textarea id="i-paste" placeholder="Paste Score Report text here..."></textarea>
+    <div class="frow">
+      <button class="btn" id="btn-gen-link">Generate Student Launch URL</button>
+      <button class="btn ghost" id="btn-preview-student">Preview as Student Now</button>
+    </div>
+    <div id="gen-output" style="display:none;margin-top:14px;">
+      <label class="f">Send this link to the student:</label>
+      <textarea id="gen-url" readonly style="min-height:65px;"></textarea>
+      <button class="btn sm" id="btn-copy-url">Copy URL</button>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script>
+(function(){
+"use strict";
+
+/* ============================================================
+   1. EXAM CATALOG (5 CompTIA Exams — lazy-loads data/{examId}.json)
+   ============================================================ */
+const EXAMS = {
+  "aplus-1201": { name: "CompTIA A+ Core 1 (220-1201)", pass: 675, domains: { "1":"Mobile Devices (13%)", "2":"Networking (23%)", "3":"Hardware (25%)", "4":"Virtualization & Cloud (11%)", "5":"Troubleshooting (28%)" }, weights: { "1":13,"2":23,"3":25,"4":11,"5":28 } },
+  "aplus-1202": { name: "CompTIA A+ Core 2 (220-1202)", pass: 700, domains: { "1":"Operating Systems (28%)", "2":"Security (28%)", "3":"Software Troubleshooting (23%)", "4":"Operational Procedures (21%)" }, weights: { "1":28,"2":28,"3":23,"4":21 } },
+  "netplus":    { name: "CompTIA Network+ (N10-009)",   pass: 720, domains: { "1":"Networking Concepts (23%)", "2":"Network Implementation (20%)", "3":"Network Operations (19%)", "4":"Network Security (14%)", "5":"Network Troubleshooting (24%)" }, weights: { "1":23,"2":20,"3":19,"4":14,"5":24 } },
+  "secplus":    { name: "CompTIA Security+ (SY0-701)",  pass: 750, domains: { "1":"General Security Concepts (12%)", "2":"Threats, Vulns & Mitigations (22%)", "3":"Security Architecture (18%)", "4":"Security Operations (28%)", "5":"Security Program Mgmt (20%)" }, weights: { "1":12,"2":22,"3":18,"4":28,"5":20 } },
+  "cysa":       { name: "CompTIA CySA+ (CS0-003)",      pass: 750, domains: { "1":"Security Operations (33%)", "2":"Vulnerability Management (30%)", "3":"Incident Response (20%)", "4":"Reporting & Comm (17%)" }, weights: { "1":33,"2":30,"3":20,"4":17 } }
+};
+
+/* ============================================================
+   2. BUILT-IN CORE 2 (220-1202) STARTER PACK
+      Used automatically if data/aplus-1202.json isn't deployed yet,
+      so the planner works immediately out of the box!
+   ============================================================ */
+const FALLBACK_1202 = {
+  objectives: [
+    { id:"1.1", d:"1", title:"Common OS types and purposes", roi:false, confuse:false, kind:"recall", tip:"Know Windows editions (Home vs Pro vs Enterprise: BitLocker, Domain Join, RDP host).", checklist:["Windows Pro vs Home","Workstation vs Server OS","32-bit vs 64-bit"] },
+    { id:"1.2", d:"1", title:"OS installations and upgrades", roi:true, confuse:true, kind:"scenario", tip:"Clean install vs in-place upgrade; GPT/UEFI vs MBR; boot methods (USB, PXE).", checklist:["In-place upgrade vs Clean install","PXE network boot","UEFI & GPT"] },
+    { id:"1.4", d:"1", title:"Microsoft Windows OS features and tools", roi:true, confuse:true, kind:"scenario", tip:"Know which MMC snap-in or tool to open: devmgmt.msc, services.msc, eventvwr.msc, taskmgr, msconfig.", checklist:["Event Viewer","Services & Task Manager","Disk Management","Registry Editor"] },
+    { id:"1.5", d:"1", title:"Microsoft command-line tools", roi:true, confuse:true, kind:"scenario", tip:"ALWAYS type 'help' or '<cmd> /?' in a CLI PBQ. Know ipconfig, netstat, sfc, chkdsk, gpupdate, gpresult, taskkill.", checklist:["ipconfig /all /flushdns","sfc /scannow","chkdsk /f /r","netstat -ano","gpupdate /force"] },
+    { id:"1.6", d:"1", title:"Configure Microsoft Windows settings", roi:false, confuse:false, kind:"scenario", tip:"Control Panel vs Settings app; Indexing, Power Options, BitLocker, Windows Defender Firewall.", checklist:["Control Panel applets","Power & Sleep","System Properties"] },
+    { id:"1.7", d:"1", title:"Configure Microsoft Windows networking", roi:true, confuse:false, kind:"scenario", tip:"Workgroup vs Domain, Network Profiles (Public vs Private), Proxy, VPN, Mapped Drives.", checklist:["Public vs Private profile","Domain vs Workgroup","Mapped network drives"] },
+    { id:"1.8", d:"1", title:"macOS desktop OS features and tools", roi:false, confuse:true, kind:"recall", tip:"Time Machine (backup), Spotlight (search), Keychain (passwords), Terminal, Disk Utility, Force Quit.", checklist:["Time Machine","Spotlight","Keychain","Disk Utility"] },
+    { id:"1.9", d:"1", title:"Linux client/desktop OS features and tools", roi:true, confuse:true, kind:"scenario", tip:"Basic CLI: ls, cd, pwd, chmod, chown, sudo, grep, ps, kill, apt/dnf, ip/ifconfig.", checklist:["chmod & chown","sudo","grep & ps","apt / package managers"] },
+    { id:"1.10", d:"1", title:"Install applications according to requirements", roi:false, confuse:false, kind:"scenario", tip:"Check OS architecture, RAM/disk requirements, licensing, and local admin permissions.", checklist:["System requirements","Compatibility mode","Admin elevation"] },
+    { id:"1.11", d:"1", title:"Install & configure cloud-based productivity tools", roi:false, confuse:false, kind:"recall", tip:"Microsoft 365 / Google Workspace sync, SSO, licensing, and MFA integration.", checklist:["Cloud sync","SSO","Collaboration permissions"] },
+    { id:"2.2", d:"2", title:"Basic Microsoft Windows OS security settings", roi:true, confuse:true, kind:"scenario", tip:"NTFS vs Share permissions (most restrictive wins over network); UAC, BitLocker, EFS, Local Users & Groups.", checklist:["NTFS vs Share permissions","BitLocker vs EFS","UAC","Standard vs Admin account"] },
+    { id:"2.3", d:"2", title:"Wireless security protocols & authentication", roi:true, confuse:true, kind:"recall", tip:"WPA3 (SAE) > WPA2 (AES/CCMP) > TKIP (legacy). Enterprise uses 802.1X / RADIUS.", checklist:["WPA2 vs WPA3","AES vs TKIP","RADIUS / 802.1X"] },
+    { id:"2.4", d:"2", title:"Malware types and detection/removal tools", roi:true, confuse:true, kind:"recall", tip:"Trojan, Rootkit, Ransomware, Spyware, Worm, Keylogger, Fileless malware.", checklist:["Rootkit vs Trojan","Ransomware","Worm vs Virus","EDR / Antivirus"] },
+    { id:"2.5", d:"2", title:"Social engineering attacks, threats & vulnerabilities", roi:true, confuse:true, kind:"recall", tip:"Phishing vs Spear Phishing vs Whaling vs Vishing vs Smishing; Tailgating, Pretexting, Shoulder Surfing.", checklist:["Phishing / Vishing / Smishing","Tailgating","Pretexting","Zero-day"] },
+    { id:"2.6", d:"2", title:"SOHO malware removal procedures", roi:true, confuse:true, kind:"scenario", tip:"Memorize the exact 7-step CompTIA Malware Removal order: 1) Investigate/verify 2) Quarantine 3) Disable System Restore 4) Remediate 5) Schedule scans/updates 6) Enable System Restore 7) Educate.", checklist:["1. Investigate","2. Quarantine","3. Disable System Restore","4. Remediate (Safe Mode)","5. Updates","6. Re-enable Restore","7. Educate"] },
+    { id:"2.7", d:"2", title:"Workstation security options & hardening", roi:false, confuse:false, kind:"scenario", tip:"Disable AutoRun, strong passwords, screen lock, BIOS/UEFI password, disable unused ports.", checklist:["Disable AutoRun","Account lockout","Screen lock","Least privilege"] },
+    { id:"2.8", d:"2", title:"Common methods for securing mobile devices", roi:false, confuse:false, kind:"recall", tip:"MDM, remote wipe, screen lock, biometrics, geofencing, app store restrictions.", checklist:["Remote wipe","MDM policies","Biometrics","Trusted app stores"] },
+    { id:"2.9", d:"2", title:"Data destruction and disposal methods", roi:true, confuse:true, kind:"recall", tip:"Degaussing (magnetic HDDs only, NOT SSDs), Shredding/Incineration, Standard vs Low-level format, Wiping.", checklist:["Degaussing (HDD only)","Physical destruction (SSD)","Wiping vs Formatting"] },
+    { id:"2.10", d:"2", title:"SOHO wireless and wired network security", roi:true, confuse:false, kind:"scenario", tip:"Change default admin password, disable WPS & UPnP, enable WPA2/WPA3, update firmware, guest network.", checklist:["Change default credentials","Disable WPS & UPnP","Firmware updates","Guest network"] },
+    { id:"2.11", d:"2", title:"Configure relevant security settings in a browser", roi:false, confuse:false, kind:"scenario", tip:"Clear cache/cookies, pop-up blocker, untrusted certificates, extensions, password manager.", checklist:["Trusted certificates","Pop-up blocker","Extensions","Private browsing"] },
+    { id:"3.1", d:"3", title:"Troubleshoot common Windows OS problems", roi:true, confuse:false, kind:"scenario", tip:"BSOD, bootrec /fixmbr, Safe Mode, System Restore, SFC /scannow, Event Viewer.", checklist:["Safe Mode","SFC / DISM","System Restore","BSOD analysis"] },
+    { id:"3.2", d:"3", title:"Troubleshoot common mobile OS & app issues", roi:false, confuse:false, kind:"scenario", tip:"Force close app, clear cache, check storage space, OS updates, factory reset as last resort.", checklist:["Force close / Clear cache","Storage full","OS update"] },
+    { id:"3.3", d:"3", title:"Troubleshoot mobile OS & app security issues", roi:false, confuse:false, kind:"scenario", tip:"High data usage, pop-ups, rapid battery drain, spoofed apps, unauthorized root/jailbreak.", checklist:["Battery drain / Pop-ups","Revoke app permissions","Remove rogue apps"] },
+    { id:"3.4", d:"3", title:"Troubleshoot common PC security issues", roi:true, confuse:false, kind:"scenario", tip:"Browser redirection, altered hosts file, disabled AV, fake AV alerts, certificate warnings.", checklist:["Browser redirection","Hosts file","Disabled security software"] },
+    { id:"4.1", d:"4", title:"Documentation & support systems info management", roi:false, confuse:false, kind:"recall", tip:"Ticketing systems, SOPs, KB articles, asset management, network topology diagrams.", checklist:["SOPs","Knowledge Base","Asset tags","Incident documentation"] },
+    { id:"4.2", d:"4", title:"Apply change management procedures", roi:true, confuse:true, kind:"recall", tip:"Change Advisory Board (CAB), risk analysis, rollback/backout plan, sandbox testing, end-user notification.", checklist:["Change request","CAB approval","Rollback plan","Sandbox test"] },
+    { id:"4.4", d:"4", title:"Use common safety procedures", roi:false, confuse:false, kind:"recall", tip:"ESD wrist strap (NOT on CRT/PSU), lift with legs, disconnect power, SDS/MSDS for chemicals.", checklist:["ESD protection","Disconnect power","SDS / MSDS"] },
+    { id:"4.5", d:"4", title:"Environmental impacts & local controls", roi:false, confuse:false, kind:"recall", tip:"Humidity (45-55%), HVAC, battery/toner disposal, UPS vs surge suppressor.", checklist:["UPS vs Surge","Humidity & temp","Proper disposal"] },
+    { id:"4.8", d:"4", title:"Explain the basics of scripting", roi:true, confuse:true, kind:"recall", tip:"File extensions: .bat (Batch), .ps1 (PowerShell), .sh (Bash/Linux), .py (Python), .js (JavaScript), .vbs (VBScript).", checklist:[".bat / .ps1",".sh / .py","Variables & Loops"] },
+    { id:"4.9", d:"4", title:"Use remote access technologies", roi:false, confuse:false, kind:"recall", tip:"RDP (3389), SSH (22), VNC, VPN, RMM, Remote Assistance.", checklist:["RDP vs SSH","VNC","VPN"] },
+    { id:"4.10", d:"4", title:"Basic concepts related to Artificial Intelligence (AI)", roi:false, confuse:false, kind:"recall", tip:"AI chatbots/assistants, hallucinations, data privacy/PII risks when pasting company data into public AI.", checklist:["PII / Data privacy","Hallucinations","Acceptable Use Policy"] }
+  ],
+  acronyms: [
+    { a:"SFC", x:"System File Checker", u:"Scans and repairs corrupted Windows system files (sfc /scannow).", s:"A Windows PC has missing system DLLs; a tech runs this CLI tool to repair them." },
+    { a:"UAC", x:"User Account Control", u:"Prompts for elevation before allowing administrative changes in Windows.", s:"A standard user tries to install software and gets a prompt asking for admin credentials." },
+    { a:"EFS", x:"Encrypting File System", u:"Windows NTFS feature that encrypts individual files and folders.", s:"A user encrypts a single confidential folder on an NTFS drive rather than the whole disk." },
+    { a:"CAB", x:"Change Advisory Board", u:"Group that reviews and approves IT changes before deployment.", s:"Before a major server upgrade, the request and rollback plan must be approved by this group." },
+    { a:"PXE", x:"Preboot Execution Environment", u:"Boots and installs an OS over the network without a USB or DVD.", s:"A tech images 30 new desktops simultaneously directly from a network server." },
+    { a:"WPS", x:"Wi-Fi Protected Setup", u:"Push-button/PIN Wi-Fi pairing feature that should be disabled for security.", s:"A hardening checklist says to disable this SOHO router feature to prevent PIN brute-forcing." },
+    { a:"UPnP", x:"Universal Plug and Play", u:"Allows devices to automatically open router firewall ports; disable to harden SOHO routers.", s:"A game console opens its own port forwarding rules automatically on a home router." },
+    { a:"SDS", x:"Safety Data Sheet", u:"Document detailing safe handling and disposal of hazardous materials.", s:"A tech looks up how to safely clean up a spilled chemical or dispose of a swollen battery." }
+  ],
+  clues: [
+    { o:"2.6", p:["A workstation is infected with ransomware.","The user needs their files back today.","*The tech has already identified the malware and disconnected the PC from the network."], q:"According to CompTIA's malware removal steps, what should the tech do NEXT?", a:["Disable System Restore","Educate the end user","Enable System Restore","Run Windows Update"], w:"CompTIA's order: 1) Investigate 2) Quarantine (disconnected) 3) Disable System Restore 4) Remediate.", x:"Don't jump straight to remediation or education—always disable System Restore right after quarantine so malware doesn't hide in restore points." },
+    { o:"2.9", p:["A company is retiring 20 laptops.","All 20 laptops use NVMe SSDs.","*The data must be completely unrecoverable before disposal."], q:"Which disposal method should be used?", a:["Physical destruction (shredding/crushing)","Degaussing","Quick format","Deleting the partition"], w:"Degaussing only works on magnetic drives (HDDs), never SSDs. Physical destruction is required.", x:"Degaussing is a classic CompTIA trap when the stem specifies SSDs." },
+    { o:"2.2", p:["A folder on a Windows server has Share permissions set to Full Control.","*Its NTFS permissions for the Sales group are set to Read."], q:"What effective permission does a Sales user have when accessing the folder over the network?", a:["Read","Full Control","Modify","Write"], w:"When combining Share and NTFS permissions over the network, the MOST restrictive permission always wins.", x:"Don't average them or pick the more generous one—Share + NTFS = Most Restrictive." },
+    { o:"1.5", p:["A user's PC cannot reach an internal web server by hostname.","*The tech suspects stale DNS entries are cached locally on the Windows PC."], q:"Which command should the tech run?", a:["ipconfig /flushdns","ipconfig /release","sfc /scannow","netstat -a"], w:"ipconfig /flushdns clears the local DNS resolver cache.", x:"Always check the switch: /release drops the IP, /flushdns clears cached DNS names." }
+  ],
+  mixups: [
+    { name:"Scripting Extensions (.bat, .ps1, .sh, .py)", c:[".bat", ".ps1", ".sh", ".py"], k:["Windows Command Prompt batch file","Windows PowerShell script","Linux/macOS Bash shell script","Cross-platform Python script"], items:[
+      ["An admin writes a script to automate Active Directory tasks using Windows PowerShell. Which extension?", 1, "PowerShell scripts use .ps1."],
+      ["A Linux admin writes a Bash script to rotate logs every night. Which extension?", 2, "Bash/shell scripts use .sh."],
+      ["A legacy Windows script runs simple CMD commands at login. Which extension?", 0, "Windows batch files use .bat."],
+      ["A cross-platform automation script is written in Python. Which extension?", 3, "Python scripts use .py."]
+    ]},
+    { name:"Social Engineering (Phishing, Vishing, Smishing, Whaling)", c:["Phishing","Vishing","Smishing","Whaling"], k:["Broad fraudulent emails","Voice/phone call scam","SMS text message scam","Targeting C-level executives"], items:[
+      ["An attacker sends a fake invoice text message to an employee's mobile phone.", 2, "SMS + Phishing = Smishing."],
+      ["A scammer calls the help desk pretending to be a remote employee needing a password reset.", 1, "Voice + Phishing = Vishing."],
+      ["An attacker crafts a fake wire-transfer email aimed specifically at the company CFO.", 3, "Targeting high-value executives = Whaling."]
+    ]}
+  ],
+  questions: [
+    { id:"c2-1.5-1", o:"1.5", q:"A technician is in a Windows Command Prompt during a troubleshooting session and cannot remember the exact switches for the 'netstat' command. What is the FASTEST way to view the available switches?", tr:"CLI tradecraft: how to check syntax in Windows CMD.", opts:[
+      { t:"netstat /?", c:true, w:"In Windows CMD, appending /? (or typing 'help') displays the exact allowed syntax and switches." },
+      { t:"man netstat", c:false, w:"'man' is a Linux/macOS manual command, not standard Windows CMD." },
+      { t:"netstat --version", c:false, w:"Does not list the Windows command switches." },
+      { t:"show netstat", c:false, w:"'show' is Cisco IOS syntax, not Windows CMD." }
+    ]},
+    { id:"c2-2.6-1", o:"2.6", q:"A technician confirmed a Windows workstation is infected with malware and unplugged its Ethernet cable. According to CompTIA best practices, what should the technician do NEXT?", tr:"CompTIA 7-step malware removal sequence.", opts:[
+      { t:"Disable System Restore", c:true, w:"Step 3 (immediately after Quarantine) is Disable System Restore so malware cannot persist in restore points." },
+      { t:"Educate the end user", c:false, w:"User education is the final step (Step 7), after remediation." },
+      { t:"Re-enable System Restore", c:false, w:"That happens in Step 6, after the system is clean." },
+      { t:"Schedule automatic scans", c:false, w:"That happens in Step 5, after remediation." }
+    ]},
+    { id:"c2-2.2-1", o:"2.2", q:"A user accesses a shared folder over the network. The Share permission is set to 'Change' and the NTFS permission is set to 'Read'. What can the user do?", tr:"Combining Share + NTFS permissions over a network.", opts:[
+      { t:"Only read files in the folder", c:true, w:"Over the network, the most restrictive permission between Share and NTFS wins (Read)." },
+      { t:"Read and modify files in the folder", c:false, w:"NTFS Read restricts the Share Change permission." },
+      { t:"Delete files in the folder", c:false, w:"Requires Modify/Change on both Share and NTFS." },
+      { t:"Nothing; access is completely denied", c:false, w:"Neither permission is set to Deny, so Read is allowed." }
+    ]},
+    { id:"c2-2.9-1", o:"2.9", q:"A company must sanitize decommissioned NVMe SSDs containing sensitive payroll records so the data is completely unrecoverable. Which method is BEST?", tr:"SSD vs HDD destruction.", opts:[
+      { t:"Shred or physically crush the drives", c:true, w:"Physical destruction guarantees data on flash/SSD media cannot be recovered." },
+      { t:"Run the drives through a degausser", c:false, w:"Degaussing only works on magnetic media (HDDs/tapes), not SSDs." },
+      { t:"Perform a quick format in Disk Management", c:false, w:"A quick format only removes file pointers; data can be recovered." },
+      { t:"Delete the files and empty the Recycle Bin", c:false, w:"Data remains on the drive until overwritten or destroyed." }
+    ]},
+    { id:"c2-4.2-1", o:"4.2", q:"An administrator is preparing to upgrade a critical payroll server over the weekend. Which change management document ensures the server can be restored if the upgrade fails?", tr:"Change management terminology.", opts:[
+      { t:"Rollback (backout) plan", c:true, w:"A rollback/backout plan defines the exact steps to return to the last known good state." },
+      { t:"Risk analysis", c:false, w:"Identifies potential impacts, but does not provide restoration steps." },
+      { t:"End-user acceptance", c:false, w:"Confirms users are satisfied after the change." },
+      { t:"Scope of change", c:false, w:"Defines what systems are affected, not how to undo it." }
+    ]},
+    { id:"c2-1.9-1", o:"1.9", q:"A technician needs to make a Linux shell script named 'backup.sh' executable by the file owner. Which command should be used?", tr:"Linux file permissions CLI.", opts:[
+      { t:"chmod u+x backup.sh", c:true, w:"chmod modifies file permissions; u+x adds execute permission for the owner." },
+      { t:"chown u+x backup.sh", c:false, w:"chown changes file ownership, not permissions." },
+      { t:"grep +x backup.sh", c:false, w:"grep searches text inside files." },
+      { t:"sudo apt install backup.sh", c:false, w:"apt installs software packages, not local permissions." }
+    ]}
+  ],
+  labs: [
+    { id:"c2-cli", name:"Windows & Linux CLI Command Lab", objs:["1.5","1.9"], fric:"cli", url:"https://shanemckenney.github.io/A-Plus-Core-1-Simulations/", note:"Practice typing 'help' / '/?' first, then running ipconfig, netstat, sfc, and chmod." },
+    { id:"c2-sec", name:"Windows Security & Permissions Lab", objs:["2.2","2.6","2.10"], fric:"gui", url:"https://shanemckenney.github.io/A-Plus-Core-1-Simulations/", note:"Drill NTFS vs Share permissions, SOHO router hardening, and Malware Removal steps." }
+  ]
+};
+
+/* ============================================================
+   3. STATE & HELPERS
+   ============================================================ */
+const $ = id => document.getElementById(id);
+const esc = s => String(s||"").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+const shuffle = a => { const b = a.slice(); for(let i=b.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [b[i],b[j]]=[b[j],b[i]]; } return b; };
+const todayStr = () => { const d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); };
+const addDays = (s,n) => { const d=new Date(s+"T00:00:00"); d.setDate(d.getDate()+n); return d.toISOString().slice(0,10); };
+const diffDays = (a,b) => Math.round((new Date(b+"T00:00:00") - new Date(a+"T00:00:00")) / 864e5);
+const fmtDate = s => new Date(s+"T00:00:00").toLocaleDateString("en-US", {weekday:"short", month:"short", day:"numeric"});
+
+let DATA = null; // Loaded exam JSON
+let S = {
+  plan: null, // { name, exam, score, retake, attempt, timeLeft, pbq, env, frictions:[], missed:[], startDate, doneDays:[], pracStats:{} }
+  prefs: { theme: "dark", dys: false }
+};
+
+const STORE_KEY = "cwp_retake_hub_v1";
+function saveState() { try { localStorage.setItem(STORE_KEY, JSON.stringify(S)); } catch(e){} }
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (raw) {
+      const o = JSON.parse(raw);
+      if (o && typeof o === "object") {
+        S = Object.assign(S, o);
+        // Auto-expire past retake date
+        if (S.plan && S.plan.retake && diffDays(todayStr(), S.plan.retake) < -1) {
+          S.plan = null;
+          saveState();
+        }
+      }
+    }
+  } catch(e){}
+}
+
+async function loadExamData(examId) {
+  try {
+    const res = await fetch("data/" + examId + ".json");
+    if (!res.ok) throw new Error("not found");
+    DATA = await res.json();
+  } catch(e) {
+    // Graceful fallback so the hub works immediately out of the box
+    DATA = FALLBACK_1202;
+  }
+  return DATA;
+}
+
+/* ============================================================
+   4. NAVIGATION, THEME & INSTRUCTOR MODE TOGGLE
+   ============================================================ */
+function showView(v) {
+  document.querySelectorAll(".view").forEach(el => el.classList.toggle("active", el.id === "view-"+v));
+  document.querySelectorAll(".nav-btn[data-nav]").forEach(b => b.dataset.nav === v ? b.setAttribute("aria-current","page") : b.removeAttribute("aria-current"));
+  window.scrollTo(0,0);
+  if (v === "acronyms") renderAcronyms();
+  if (v === "drills") renderDrill("clue");
+  if (v === "labs") renderLabs();
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-nav]");
+  if (b) showView(b.dataset.nav);
+});
+
+$("themeToggle").onclick = () => {
+  S.prefs.theme = S.prefs.theme === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", S.prefs.theme);
+  saveState();
+};
+$("dysToggle").onchange = e => {
+  S.prefs.dys = e.target.checked;
+  document.body.classList.toggle("dys", S.prefs.dys);
+  saveState();
+};
+
+// Unlock Instructor Intake via ?mode=instructor or Ctrl+Shift+I
+function enableInstructorMode(openNow) {
+  $("btn-instructor").style.display = "inline-block";
+  if (openNow) showView("instructor");
+}
+window.addEventListener("keydown", e => {
+  if (e.ctrlKey && e.shiftKey && (e.key === "I" || e.key === "i")) enableInstructorMode(true);
+});
+
+/* ============================================================
+   5. BOOTCAMP RETAKE MODE & AAR RULES OF ENGAGEMENT ENGINE
+   ============================================================ */
+function getRetakeMode(plan) {
+  const daysLeft = Math.max(0, diffDays(todayStr(), plan.retake));
+  if (Number(plan.attempt) >= 2 || daysLeft >= 10) {
+    return { id:"cooldown", label:"14-Day Cooldown (Dual-Track Mode)", badge:"acc", maxPerDay:3, minsCap:"30–45 min/day",
+      desc:"CompTIA's 14-day wait is active. This plan caps retake work at 30–45 min/day so you rebuild systematically without falling behind in your next module." };
+  }
+  if (daysLeft <= 2) {
+    return { id:"rapid", label:"Rapid Turnaround (24–48 Hr Triage)", badge:"bad", maxPerDay:5, minsCap:"Max Points-Per-Hour",
+      desc:"Short bootcamp turnaround. No broad textbook review—we lock in your AAR execution fixes and hit only your top highest-weight missed objectives." };
+  }
+  return { id:"sprint", label:"Short Sprint (3–5 Days)", badge:"ok", maxPerDay:5, minsCap:"60–90 min/day",
+    desc:"Domain-weighted sprint capped at 5 objectives/day, with spaced recall warm-ups and a timed practice check before test day." };
+}
+
+function buildROE(plan) {
+  const rules = [];
+  const tl = Number(plan.timeLeft);
+  if (!isNaN(tl) && tl >= 25) {
+    rules.push(`<b>Pacing Brake (Critical):</b> You finished with <b>${tl} minutes left</b>. Slow down to 45–60 seconds per question and use <b>Strike</b> to eliminate 2 wrong answers before clicking.`);
+  }
+  if (plan.pbq === "first" || plan.pbq === "stuck") {
+    rules.push("<b>PBQ Order:</b> Flag and skip all PBQs at the start of the exam. Complete all multiple-choice questions first, then return to PBQs at the end.");
+  }
+  if (plan.frictions.includes("cli")) {
+    rules.push("<b>CLI Habit:</b> In every command-line PBQ, immediately type <code>help</code> (Windows) or <code>--help</code> / <code>man</code> (Linux) to see the exact allowed commands.");
+  }
+  if (plan.frictions.includes("acronyms")) {
+    rules.push("<b>Acronym Trap:</b> Do 2 rounds of <b>Acronym Match (Spot It mode)</b> daily before practice questions.");
+  }
+  if (plan.frictions.includes("qualifiers")) {
+    rules.push("<b>Qualifier Discipline:</b> Read the last sentence of every question first and spot <i>BEST, FIRST, MOST,</i> or <i>LEAST</i> before reading the options.");
+  }
+  if (plan.frictions.includes("realworld")) {
+    rules.push("<b>CompTIA Methodology:</b> Answer what CompTIA's textbook process wants—not workplace shortcuts.");
+  }
+  if (!rules.length) {
+    rules.push("<b>Standard Execution:</b> Flag & skip PBQs first, use Strike to eliminate wrong choices, and review flagged items before submitting.");
+  }
+  return rules;
+}
+
+function needsPacingBrake(plan) {
+  if (!plan) return false;
+  return (Number(plan.timeLeft) >= 25) || plan.frictions.includes("qualifiers");
+}
+
+/* ============================================================
+   6. SETUP FORM & OBJECTIVE PARSER
+   ============================================================ */
+function renderSetupObjectives(selectedSet) {
+  const objs = (DATA && DATA.objectives) ? DATA.objectives : [];
+  $("setup-obj-list").innerHTML = objs.map(o => `
+    <label class="chk-item">
+      <input type="checkbox" class="obj-cb" value="${esc(o.id)}" ${selectedSet.has(o.id)?"checked":""}>
+      <span><b class="mono">${esc(o.id)}</b> ${esc(o.title)}</span>
+    </label>
+  `).join("");
+}
+
+function extractObjectivesFromText(text) {
+  const found = text.match(/\d+\.\d+/g) || [];
+  const validIds = new Set((DATA && DATA.objectives ? DATA.objectives : []).map(o => o.id));
+  return [...new Set(found)].filter(id => validIds.has(id));
+}
+
+$("btn-parse").onclick = () => {
+  const matched = extractObjectivesFromText($("f-paste").value);
+  const current = new Set([...document.querySelectorAll(".obj-cb:checked")].map(c => c.value));
+  matched.forEach(m => current.add(m));
+  renderSetupObjectives(current);
+  $("parse-status").textContent = matched.length ? `Matched ${matched.length} objectives.` : "No objective numbers found—check manually below.";
+};
+
+$("f-exam").onchange = async () => {
+  await loadExamData($("f-exam").value);
+  renderSetupObjectives(new Set());
+};
+
+$("btn-build").onclick = () => {
+  const name = $("f-name").value.trim();
+  const retake = $("f-retake").value;
+  const missed = [...document.querySelectorAll(".obj-cb:checked")].map(c => c.value);
+  if (!name || !retake) { $("setup-err").textContent = "Enter your name and retake date."; return; }
+  if (!missed.length) { $("setup-err").textContent = "Select or paste at least one missed objective."; return; }
+  $("setup-err").textContent = "";
+  const frictions = [...document.querySelectorAll("#f-frictions input:checked")].map(c => c.value);
+  S.plan = {
+    name,
+    exam: $("f-exam").value,
+    score: Number($("f-score").value) || 0,
+    retake,
+    attempt: Number($("f-attempt").value),
+    timeLeft: $("f-timeleft").value === "" ? 0 : Number($("f-timeleft").value),
+    pbq: $("f-pbq").value,
+    env: $("f-env").value,
+    frictions,
+    missed,
+    startDate: todayStr(),
+    doneDays: [],
+    pracStats: {}
+  };
+  saveState();
+  renderDashboard();
+};
+
+/* ============================================================
+   7. MISSION DASHBOARD & SCHEDULE BUILDER
+   ============================================================ */
+function buildSchedule(plan) {
+  const examMeta = EXAMS[plan.exam];
+  const mode = getRetakeMode(plan);
+  const daysLeft = Math.max(1, diffDays(plan.startDate, plan.retake));
+  const selected = (DATA.objectives || []).filter(o => plan.missed.includes(o.id));
+  // Rank by domain weight + ROI + Confuse
+  const ranked = selected.map(o => ({
+    ...o,
+    prio: (examMeta.weights[o.d] || 20) + (o.roi ? 8 : 0) + (o.confuse ? 6 : 0)
+  })).sort((a,b) => b.prio - a.prio);
+
+  const studyDaysCount = mode.id === "rapid" ? daysLeft : Math.max(1, daysLeft - 1);
+  const maxTotal = studyDaysCount * mode.maxPerDay;
+  const scheduled = ranked.slice(0, maxTotal);
+  const appendix = ranked.slice(maxTotal);
+
+  const days = [];
+  const perDay = Math.ceil(scheduled.length / studyDaysCount) || 1;
+  for (let i = 0; i < studyDaysCount; i++) {
+    const chunk = scheduled.slice(i * perDay, (i + 1) * perDay);
+    if (chunk.length) days.push({ idx: i, date: addDays(plan.startDate, i), type: "study", objs: chunk });
+  }
+  if (mode.id !== "rapid" && daysLeft >= 2) {
+    days.push({ idx: days.length, date: addDays(plan.retake, -1), type: "prep", objs: [] });
+  }
+  return { mode, days, appendix };
+}
+
+function renderDashboard() {
+  if (!S.plan) {
+    $("plan-setup").style.display = "block";
+    $("plan-dashboard").style.display = "none";
+    renderSetupObjectives(new Set());
+    return;
+  }
+  $("plan-setup").style.display = "none";
+  $("plan-dashboard").style.display = "block";
+
+  const p = S.plan;
+  const meta = EXAMS[p.exam];
+  $("hdr-sub").textContent = `${p.name} · ${meta.name}`;
+  const { mode, days, appendix } = buildSchedule(p);
+  const daysLeft = Math.max(0, diffDays(todayStr(), p.retake));
+  const gap = Math.max(0, meta.pass - p.score);
+
+  // Banners
+  $("dash-banners").innerHTML = `
+    <div class="banner ${mode.id === "rapid" ? "warn" : "ok"}">
+      <div class="frow" style="justify-content:space-between;">
+        <strong>${esc(mode.label)}</strong>
+        <span class="pill ${mode.badge}">${esc(mode.minsCap)}</span>
+      </div>
+      <p class="small" style="margin:6px 0 0;">${esc(mode.desc)}</p>
+    </div>
+  `;
+
+  // Countdown
+  $("dash-countdown").innerHTML = `
+    <div>
+      <span class="pill acc">${esc(meta.name)}</span>
+      <div class="cd-num" style="margin-top:8px;">T-${daysLeft}</div>
+      <div class="small muted">Days until retake (${fmtDate(p.retake)})</div>
+    </div>
+    <div class="small muted" style="margin-top:12px;border-top:1px solid var(--line);padding-top:10px;">
+      Score: <b>${p.score} / ${meta.pass}</b> (${gap} pts to pass) · <b>${p.missed.length}</b> missed objectives · ${esc(p.env)}
+    </div>
+  `;
+
+  // Readiness Meter
+  const stats = p.pracStats || {};
+  const keys = Object.keys(stats);
+  const correct = keys.filter(k => stats[k].first).length;
+  const pct = keys.length ? Math.round((correct / keys.length) * 100) : 0;
+  $("dash-readiness").innerHTML = `
+    <h3 style="margin:0 0 6px;">Readiness Gate (First-Try Accuracy)</h3>
+    <div class="prow" style="grid-template-columns: 7em 1fr 4em;">
+      <span>Overall</span>
+      <div class="ptrack"><i style="width:${pct}%;background:${pct>=80?'var(--ok)':'var(--acc)'}"></i></div>
+      <span class="mono">${keys.length ? pct+"%" : "—"}</span>
+    </div>
+    <p class="small muted" style="margin:8px 0 10px;">Target: <b>80%+</b> first-try accuracy on missed objectives before your retake. (${keys.length} questions answered)</p>
+    <div class="frow">
+      <button class="btn sm" data-nav="practice">Launch OnVUE Practice</button>
+      <button class="btn ghost sm" data-nav="drills">Find the Clue</button>
+    </div>
+  `;
+
+  // Rules of Engagement
+  const roe = buildROE(p);
+  $("dash-roe").innerHTML = `
+    <div class="frow" style="justify-content:space-between;">
+      <h3 style="margin:0;color:var(--acc);">Rules of Engagement for Attempt #${p.attempt + 1}</h3>
+      ${needsPacingBrake(p) ? '<span class="pill bad">Pacing Brake Active in Practice</span>' : ''}
+    </div>
+    <ul class="roe-list">${roe.map(r => `<li>${r}</li>`).join("")}</ul>
+  `;
+
+  // Day-by-Day Accordion
+  $("dash-days").innerHTML = days.map(day => {
+    const isDone = p.doneDays.includes(day.idx);
+    const isToday = day.date === todayStr() || (day.idx === 0 && !isDone);
+    return `
+      <div class="day-card ${isDone?'done':isToday?'today':''}">
+        <div class="day-head" onclick="this.nextElementSibling.style.display = this.nextElementSibling.style.display==='none'?'block':'none'">
+          <div>
+            <span class="mono" style="color:var(--acc);font-weight:700;margin-right:8px;">Day ${day.idx+1}</span>
+            <b>${day.type==='prep' ? 'Final Review & Test-Day Logistics' : `${day.objs.length} High-ROI Objective${day.objs.length>1?'s':''}`}</b>
+            <span class="muted small" style="margin-left:8px;">${fmtDate(day.date)}</span>
+          </div>
+          <span class="pill ${isDone?'ok':isToday?'acc':''}">${isDone?'Done':isToday?'Active':'Scheduled'}</span>
+        </div>
+        <div class="day-body" style="display:${isToday?'block':'none'}">
+          ${day.type === "study" ? day.objs.map(o => `
+            <div class="obj-row">
+              <div class="frow" style="justify-content:space-between;">
+                <div><span class="pill acc" style="margin-right:6px;">${esc(o.id)}</span><b>${esc(o.title)}</b></div>
+                <div class="frow">
+                  <button class="btn ghost sm" data-nav="practice">Drill Qs</button>
+                  ${o.id==="1.5"||o.id==="1.9" ? '<button class="btn ghost sm" data-nav="labs">CLI Lab</button>' : ''}
+                </div>
+              </div>
+              <p class="small muted" style="margin:6px 0;">${esc(o.tip)}</p>
+              <div class="tag-row">${(o.checklist||[]).map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>
+            </div>
+          `).join("") : `
+            <p class="small" style="margin:12px 0;">Light review of your Rules of Engagement only. Do not pull an all-nighter—fatigue costs more points than a missed objective. Confirm ID, quiet room (${esc(p.env)}), and sleep.</p>
+          `}
+          <div class="frow" style="margin-top:12px;">
+            <button class="btn sm" onclick="window.__toggleDayDone(${day.idx})">${isDone?'Mark Incomplete':'Mark Day Complete'}</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  // Appendix
+  $("dash-appendix").innerHTML = appendix.length ? `
+    <div class="card" style="border-style:dashed;">
+      <h3 style="margin-top:0;">If You Have Extra Time (${appendix.length} Lower-Priority Missed Objectives)</h3>
+      <p class="small muted">Not scheduled into your core sprint so you don't drown in cramming. Glance at these only after completing your main days.</p>
+      <div class="tag-row">${appendix.map(o => `<span class="tag"><b class="mono">${esc(o.id)}</b> ${esc(o.title)}</span>`).join("")}</div>
+    </div>
+  ` : "";
+}
+
+window.__toggleDayDone = idx => {
+  const arr = S.plan.doneDays;
+  const pos = arr.indexOf(idx);
+  if (pos >= 0) arr.splice(pos, 1); else arr.push(idx);
+  saveState();
+  renderDashboard();
+};
+
+$("btn-edit-plan").onclick = () => {
+  $("plan-setup").style.display = "block";
+  $("plan-dashboard").style.display = "none";
+  if (S.plan) {
+    $("f-name").value = S.plan.name;
+    $("f-exam").value = S.plan.exam;
+    $("f-score").value = S.plan.score;
+    $("f-retake").value = S.plan.retake;
+    $("f-attempt").value = S.plan.attempt;
+    $("f-timeleft").value = S.plan.timeLeft;
+    $("f-pbq").value = S.plan.pbq;
+    $("f-env").value = S.plan.env;
+    document.querySelectorAll("#f-frictions input").forEach(c => c.checked = S.plan.frictions.includes(c.value));
+    renderSetupObjectives(new Set(S.plan.missed));
+  }
+};
+
+$("btn-clear").onclick = () => {
+  if (confirm("Clear your saved plan and progress on this device?")) {
+    S.plan = null;
+    saveState();
+    renderDashboard();
+  }
+};
+
+/* ============================================================
+   8. CALENDAR EXPORT, PROGRESS CODE & INSTRUCTOR REPORT
+   ============================================================ */
+$("btn-ics").onclick = () => {
+  if (!S.plan) return;
+  const { days } = buildSchedule(S.plan);
+  const lines = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//CWP Retake Ops Hub//EN"];
+  days.forEach(d => {
+    const dt = d.date.replace(/-/g,"");
+    const desc = d.objs.map(o => `${o.id} ${o.title}`).join("; ") || "Final light review & test-day prep";
+    lines.push("BEGIN:VEVENT", `DTSTART:${dt}T080000`, `DTEND:${dt}T090000`, `SUMMARY:CompTIA Retake Study - Day ${d.idx+1}`, `DESCRIPTION:${desc}`, "END:VEVENT");
+  });
+  lines.push("END:VCALENDAR");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([lines.join("\r\n")], {type:"text/calendar"}));
+  a.download = "retake-plan.ics";
+  a.click();
+};
+
+$("btn-copy-report").onclick = () => {
+  const p = S.plan; if (!p) return;
+  const stats = p.pracStats || {};
+  const total = Object.keys(stats).length;
+  const ok = Object.keys(stats).filter(k => stats[k].first).length;
+  const txt = [
+    `CWP Retake Readiness Report — ${p.name}`,
+    `Exam: ${EXAMS[p.exam].name} | Prev Score: ${p.score}/${EXAMS[p.exam].pass} | Retake: ${p.retake}`,
+    `Days Completed: ${p.doneDays.length}`,
+    `Practice First-Try Accuracy: ${total ? Math.round(ok/total*100)+"% ("+ok+"/"+total+")" : "No sessions yet"}`,
+    `Active ROE: ${needsPacingBrake(p) ? "Pacing Brake ON" : "Standard"}`
+  ].join("\n");
+  $("sync-area").style.display = "block";
+  $("sync-area").value = txt;
+  $("sync-area").select();
+  navigator.clipboard?.writeText(txt).catch(()=>{});
+};
+
+$("btn-sync-copy").onclick = () => {
+  const code = "CWP:" + btoa(unescape(encodeURIComponent(JSON.stringify(S.plan))));
+  $("sync-area").style.display = "block";
+  $("sync-area").value = code;
+  $("sync-area").select();
+  navigator.clipboard?.writeText(code).catch(()=>{});
+};
+
+$("btn-sync-load").onclick = () => {
+  const area = $("sync-area");
+  if (area.style.display === "none" || !area.value.trim().startsWith("CWP:")) {
+    area.style.display = "block";
+    area.value = "";
+    area.placeholder = "Paste your CWP:... code here, then click Load Progress Code again.";
+    area.focus();
+    return;
+  }
+  try {
+    const obj = JSON.parse(decodeURIComponent(escape(atob(area.value.trim().slice(4)))));
+    S.plan = obj;
+    saveState();
+    area.style.display = "none";
+    loadExamData(S.plan.exam).then(renderDashboard);
+  } catch(e) { alert("Invalid progress code."); }
+};
+
+/* ============================================================
+   9. TRAINING RANGE: ACRONYMS, MIX-UPS, FIND THE CLUE
+   ============================================================ */
+let acrMode = "s", acrSelA = null, acrSelM = null;
+function renderAcronyms() {
+  const list = shuffle(DATA.acronyms || []).slice(0, 5);
+  acrSelA = acrSelM = null;
+  $("acr-left").innerHTML = list.map(d => `<button class="tile a" data-k="${esc(d.a)}">${esc(d.a)}</button>`).join("");
+  $("acr-right").innerHTML = shuffle(list).map(d => `<button class="tile" data-k="${esc(d.a)}">${esc(acrMode==="s"?d.s:d.u)}</button>`).join("");
+  $("acr-fb").className = "banner";
+  $("acr-fb").textContent = "Tap an acronym on the left, then its match on the right.";
+}
+document.querySelectorAll("[data-amode]").forEach(b => b.onclick = () => {
+  acrMode = b.dataset.amode;
+  $("amode-u").className = acrMode==="u" ? "btn sm" : "btn ghost sm";
+  $("amode-s").className = acrMode==="s" ? "btn sm" : "btn ghost sm";
+  renderAcronyms();
+});
+$("btn-acr-new").onclick = renderAcronyms;
+function handleAcrPick(el, side) {
+  if (!el || el.classList.contains("done")) return;
+  if (side === "a") { if (acrSelA) acrSelA.classList.remove("sel"); acrSelA = el; }
+  else { if (acrSelM) acrSelM.classList.remove("sel"); acrSelM = el; }
+  el.classList.add("sel");
+  if (!acrSelA || !acrSelM) return;
+  const k1 = acrSelA.dataset.k, k2 = acrSelM.dataset.k;
+  const aEl = acrSelA, mEl = acrSelM; acrSelA = acrSelM = null;
+  aEl.classList.remove("sel"); mEl.classList.remove("sel");
+  const item = (DATA.acronyms||[]).find(x => x.a === k1);
+  if (k1 === k2) {
+    aEl.classList.add("done"); mEl.classList.add("done");
+    $("acr-fb").className = "banner ok";
+    $("acr-fb").innerHTML = `<b>${esc(item.a)} — ${esc(item.x)}</b><br>${esc(item.u)}`;
+  } else {
+    aEl.classList.add("miss"); mEl.classList.add("miss");
+    setTimeout(()=>{ aEl.classList.remove("miss"); mEl.classList.remove("miss"); }, 450);
+    $("acr-fb").className = "banner danger";
+    $("acr-fb").innerHTML = `<b>Not a match.</b> Hint for <b>${esc(item.a)}</b>: ${esc(item.u)}`;
+  }
+}
+$("acr-left").onclick = e => handleAcrPick(e.target.closest(".tile"), "a");
+$("acr-right").onclick = e => handleAcrPick(e.target.closest(".tile"), "m");
+
+// Drills (Find the Clue & Mix-Ups)
+let dIdx = 0;
+$("tab-clue").onclick = () => { $("tab-clue").className="btn"; $("tab-mix").className="btn ghost"; dIdx=0; renderDrill("clue"); };
+$("tab-mix").onclick  = () => { $("tab-mix").className="btn"; $("tab-clue").className="btn ghost"; dIdx=0; renderDrill("mix"); };
+
+function renderDrill(type) {
+  const m = $("drill-mount");
+  if (type === "clue") {
+    const list = DATA.clues || [];
+    if (!list.length) { m.innerHTML = "<div class='card'>No clue drills loaded for this exam yet.</div>"; return; }
+    const c = list[dIdx % list.length];
+    const clean = s => s.replace(/^\*/,"");
+    m.innerHTML = `
+      <div class="card">
+        <span class="pill acc">Find the Clue · Objective ${esc(c.o)}</span>
+        <p style="font-size:16px;margin:12px 0;">${c.p.map(x => esc(clean(x))).join(" ")} <b>${esc(c.q)}</b></p>
+        <div id="c-opts">${shuffle(c.a.map((txt,i)=>({txt,ok:i===0}))).map(o => `<button class="opt-btn" data-ok="${o.ok?1:0}">${esc(o.txt)}</button>`).join("")}</div>
+        <div id="c-step2" style="display:none;margin-top:14px;">
+          <p class="small" style="color:var(--acc);font-weight:700;">Step 2: Now tap the exact sentence that PROVES the answer:</p>
+          ${c.p.map((s,i) => `<button class="opt-btn" data-clue="${s.startsWith('*')?1:0}">${esc(clean(s))}</button>`).join("")}
+        </div>
+        <div id="c-fb"></div>
+      </div>
+    `;
+    $("c-opts").onclick = e => {
+      const b = e.target.closest(".opt-btn"); if (!b || b.disabled) return;
+      $("c-opts").querySelectorAll(".opt-btn").forEach(x => { x.disabled = true; if (x.dataset.ok==="1") x.classList.add("ok"); else if (x===b) x.classList.add("bad"); });
+      $("c-step2").style.display = "block";
+    };
+    $("c-step2").onclick = e => {
+      const b = e.target.closest(".opt-btn"); if (!b || b.disabled) return;
+      $("c-step2").querySelectorAll(".opt-btn").forEach(x => { x.disabled = true; if (x.dataset.clue==="1") x.classList.add("ok"); else if (x===b) x.classList.add("bad"); });
+      $("c-fb").innerHTML = `<div class="banner ok" style="margin-top:12px;"><b>Why:</b> ${esc(c.w)}<br><span class="small muted">Watch out: ${esc(c.x)}</span></div><button class="btn sm" id="c-next">Next Question &rarr;</button>`;
+      $("c-next").onclick = () => { dIdx++; renderDrill("clue"); };
+    };
+  } else {
+    const sets = DATA.mixups || [];
+    if (!sets.length) { m.innerHTML = "<div class='card'>No mix-ups loaded yet.</div>"; return; }
+    const flat = sets.flatMap(s => s.items.map(it => ({ s, q:it[0], a:it[1], w:it[2] })));
+    const item = flat[dIdx % flat.length];
+    m.innerHTML = `
+      <div class="card">
+        <span class="pill acc">Mix-Up · ${esc(item.s.name)}</span>
+        <p style="font-size:16px;margin:12px 0;"><b>${esc(item.q)}</b></p>
+        <div id="m-opts">${item.s.c.map((ch,i) => `<button class="opt-btn" data-i="${i}">${esc(ch)}</button>`).join("")}</div>
+        <div id="m-fb"></div>
+      </div>
+    `;
+    $("m-opts").onclick = e => {
+      const b = e.target.closest(".opt-btn"); if (!b || b.disabled) return;
+      const pick = Number(b.dataset.i);
+      $("m-opts").querySelectorAll(".opt-btn").forEach((x,i) => { x.disabled=true; if (i===item.a) x.classList.add("ok"); else if (i===pick) x.classList.add("bad"); });
+      $("m-fb").innerHTML = `<div class="banner ${pick===item.a?'ok':'danger'}" style="margin-top:12px;"><b>${pick===item.a?'Correct.':'Not quite.'}</b> ${esc(item.w)}</div><button class="btn sm" id="m-next">Next &rarr;</button>`;
+      $("m-next").onclick = () => { dIdx++; renderDrill("mix"); };
+    };
+  }
+}
+
+/* ============================================================
+   10. ONVUE PRACTICE ENGINE (WITH ACTIVE PACING BRAKE)
+   ============================================================ */
+let EX = null;
+$("btn-start-prac").onclick = () => {
+  const f = $("p-filter").value;
+  const mode = $("p-mode").value;
+  const brakeOpt = $("p-brake").value;
+  const brakeOn = brakeOpt === "on" || (brakeOpt === "auto" && needsPacingBrake(S.plan));
+  let pool = (DATA.questions || []).slice();
+  if (f === "missed" && S.plan && S.plan.missed.length) {
+    const mPool = pool.filter(q => S.plan.missed.includes(q.o));
+    if (mPool.length) pool = mPool;
+  }
+  EX = {
+    mode, brakeOn, idx: 0,
+    items: shuffle(pool).map(q => ({ q, opts: shuffle(q.opts), sel: null, struck: [], checked: false }))
+  };
+  $("prac-setup").style.display = "none";
+  $("prac-results").style.display = "none";
+  $("prac-live").style.display = "block";
+  renderOnVueQ();
+};
+
+function renderOnVueQ() {
+  const it = EX.items[EX.idx];
+  const needStrikes = EX.brakeOn && !it.checked && it.struck.length < 2;
+  const canProceed = it.sel !== null && !needStrikes;
+  const L = "ABCD";
+  $("prac-live").innerHTML = `
+    <div class="onvue">
+      <div class="onvue-head">
+        <strong>${esc(EXAMS[S.plan ? S.plan.exam : "aplus-1202"].name)} — ${EX.mode==="coach"?"Coach Mode":"Timed Mode"}</strong>
+        <span class="mono">Question ${EX.idx+1} of ${EX.items.length}</span>
+      </div>
+      <div class="onvue-bar">
+        <span>Objective ${esc(it.q.o)}</span>
+        <span>${EX.brakeOn ? `<b style="color:${needStrikes?'#b91c1c':'#15803d'}">Pacing Brake: Strike 2 wrong answers (${it.struck.length}/2)</b>` : "Tip: Use Strike to eliminate wrong choices."}</span>
+      </div>
+      <div class="onvue-body">
+        <p style="font-size:16px;margin:0 0 16px;">${esc(it.q.q)}</p>
+        ${it.opts.map((o,i) => {
+          const isSel = it.sel === i, isStr = it.struck.includes(i);
+          const cls = ["onvue-opt", isSel?"selected":"", isStr?"struck":"", it.checked&&o.c?"correct":"", it.checked&&isSel&&!o.c?"wrong":""].join(" ");
+          return `<div class="${cls}" data-opt="${i}">
+            <b>${L[i]}.</b>
+            <span class="otxt">${esc(o.t)}</span>
+            ${it.checked ? "" : `<button type="button" class="strike-btn" data-strike="${i}">${isStr?"Undo":"Strike"}</button>`}
+          </div>`;
+        }).join("")}
+        ${it.checked ? `
+          <div style="margin-top:14px;padding:12px;background:#f8fafc;border-left:4px solid var(--navy);border-radius:6px;">
+            <b>${it.opts[it.sel].c ? "Correct" : "Incorrect"}</b> — <span style="color:#475569;">${esc(it.q.tr)}</span>
+            <ul style="margin:8px 0 0;padding-left:18px;font-size:13.5px;">
+              ${it.opts.map((o,i) => `<li><b>${L[i]} (${o.c?"Right":"Wrong"}):</b> ${esc(o.w)}</li>`).join("")}
+            </ul>
+          </div>
+        ` : ""}
+      </div>
+      <div class="onvue-foot">
+        <button class="ov-btn sec" id="ov-quit">Exit</button>
+        <div class="frow">
+          ${EX.mode==="coach" && !it.checked ? `<button class="ov-btn" id="ov-check" ${canProceed?"":"disabled"}>Check Answer</button>` : ""}
+          <button class="ov-btn" id="ov-next" ${(EX.mode==="coach" && !it.checked) || !canProceed ? "disabled" : ""}>${EX.idx === EX.items.length-1 ? "Finish & Score" : "Next →"}</button>
+        </div>
+      </div>
+    </div>
+  `;
+
+  $("prac-live").querySelectorAll("[data-strike]").forEach(b => b.onclick = e => {
+    e.stopPropagation();
+    const i = Number(b.dataset.strike);
+    if (it.struck.includes(i)) it.struck = it.struck.filter(x => x !== i);
+    else { it.struck.push(i); if (it.sel === i) it.sel = null; }
+    renderOnVueQ();
+  });
+  $("prac-live").querySelectorAll("[data-opt]").forEach(el => el.onclick = () => {
+    if (it.checked) return;
+    const i = Number(el.dataset.opt);
+    it.sel = i;
+    it.struck = it.struck.filter(x => x !== i);
+    renderOnVueQ();
+  });
+  if ($("ov-check")) $("ov-check").onclick = () => { it.checked = true; renderOnVueQ(); };
+  $("ov-next").onclick = () => {
+    if (EX.idx < EX.items.length - 1) { EX.idx++; renderOnVueQ(); }
+    else finishPractice();
+  };
+  $("ov-quit").onclick = () => { $("prac-live").style.display="none"; $("prac-setup").style.display="block"; };
+}
+
+function finishPractice() {
+  let ok = 0;
+  EX.items.forEach(it => {
+    const right = it.sel !== null && it.opts[it.sel].c;
+    if (right) ok++;
+    if (S.plan) {
+      S.plan.pracStats = S.plan.pracStats || {};
+      if (!S.plan.pracStats[it.q.id]) S.plan.pracStats[it.q.id] = { first: right };
+    }
+  });
+  saveState();
+  const pct = Math.round((ok / EX.items.length) * 100);
+  $("prac-live").style.display = "none";
+  $("prac-results").style.display = "block";
+  $("prac-results").innerHTML = `
+    <div class="card">
+      <h2>Session Complete: ${ok} / ${EX.items.length} (${pct}%)</h2>
+      <p class="small muted">Your first-try accuracy has been updated on your Mission Plan Readiness Gate.</p>
+      <div class="frow">
+        <button class="btn" data-nav="plan">Back to Mission Plan</button>
+        <button class="btn ghost" id="btn-prac-again">New Session</button>
+      </div>
+    </div>
+  `;
+  $("btn-prac-again").onclick = () => { $("prac-results").style.display="none"; $("prac-setup").style.display="block"; };
+}
+
+/* ============================================================
+   11. PBQ LABS
+   ============================================================ */
+function renderLabs() {
+  const labs = DATA.labs || [];
+  $("labs-list").innerHTML = labs.map(l => {
+    const matchFric = S.plan && S.plan.frictions.includes(l.fric);
+    return `
+      <div class="obj-row">
+        <div class="frow" style="justify-content:space-between;">
+          <div>
+            <b>${esc(l.name)}</b>
+            ${matchFric ? '<span class="pill bad" style="margin-left:8px;">AAR Priority</span>' : ''}
+            <div class="small muted">Objectives: ${l.objs.join(", ")} · ${esc(l.note)}</div>
+          </div>
+          <a class="btn sm" href="${esc(l.url)}" target="_blank" rel="noopener">Open Lab ↗</a>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+/* ============================================================
+   12. INSTRUCTOR INTAKE & #init= URL PRE-LOADER
+   ============================================================ */
+$("btn-load-juan").onclick = () => {
+  $("i-name").value = "Juan Ramon";
+  $("i-exam").value = "aplus-1202";
+  $("i-score").value = "519";
+  $("i-retake").value = addDays(todayStr(), 2);
+  $("i-attempt").value = "1";
+  $("i-timeleft").value = "40";
+  $("i-pbq").value = "first";
+  $("i-env").value = "OnVUE";
+  $("i-fric").value = "cli, acronyms";
+  $("i-paste").value = "1.1, 1.2, 1.4, 1.5, 1.6, 1.7, 1.8, 1.9, 1.10, 1.11, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 2.8, 2.9, 2.10, 2.11, 3.1, 3.2, 3.3, 3.4, 4.1, 4.2, 4.4, 4.5, 4.8, 4.9, 4.10";
+};
+
+async function buildPayloadFromInstructor() {
+  const exam = $("i-exam").value;
+  await loadExamData(exam);
+  const missed = extractObjectivesFromText($("i-paste").value);
+  return {
+    name: $("i-name").value.trim() || "Student",
+    exam,
+    score: Number($("i-score").value) || 0,
+    retake: $("i-retake").value || addDays(todayStr(), 2),
+    attempt: Number($("i-attempt").value),
+    timeLeft: Number($("i-timeleft").value) || 0,
+    pbq: $("i-pbq").value,
+    env: $("i-env").value,
+    frictions: $("i-fric").value.split(",").map(x => x.trim().toLowerCase()).filter(Boolean),
+    missed: missed.length ? missed : ["1.5","2.2","2.6"],
+    startDate: todayStr(),
+    doneDays: [],
+    pracStats: {}
+  };
+}
+
+$("btn-gen-link").onclick = async () => {
+  const payload = await buildPayloadFromInstructor();
+  const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+  const base = location.href.split("#")[0].split("?")[0];
+  $("gen-url").value = base + "#init=" + encoded;
+  $("gen-output").style.display = "block";
+};
+
+$("btn-copy-url").onclick = () => {
+  $("gen-url").select();
+  navigator.clipboard?.writeText($("gen-url").value).catch(()=>{});
+};
+
+$("btn-preview-student").onclick = async () => {
+  S.plan = await buildPayloadFromInstructor();
+  saveState();
+  renderDashboard();
+  showView("plan");
+};
+
+/* ============================================================
+   13. BOOT SEQUENCE
+   ============================================================ */
+(async function boot() {
+  loadState();
+  document.documentElement.setAttribute("data-theme", S.prefs.theme || "dark");
+  $("dysToggle").checked = !!S.prefs.dys;
+  document.body.classList.toggle("dys", !!S.prefs.dys);
+
+  // Check ?mode=instructor
+  if (new URLSearchParams(location.search).get("mode") === "instructor") {
+    enableInstructorMode(true);
+  }
+
+  // Check #init=<base64> student launch link
+  if (location.hash.startsWith("#init=")) {
+    try {
+      const payload = JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(6)))));
+      if (payload && payload.exam && payload.missed) {
+        S.plan = payload;
+        saveState();
+        history.replaceState(null, "", location.pathname + location.search);
+      }
+    } catch(e){}
+  }
+
+  const activeExam = (S.plan && S.plan.exam) ? S.plan.exam : "aplus-1202";
+  await loadExamData(activeExam);
+  renderDashboard();
+})();
+})();
+</script>
+</body>
+</html>
