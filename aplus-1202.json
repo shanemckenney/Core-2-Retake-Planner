@@ -1,0 +1,2695 @@
+{
+  "examId": "aplus-1202",
+  "name": "CompTIA A+ Core 2 (220-1202)",
+  "version": "1.0",
+  "objectives": [
+    {
+      "id": "1.1",
+      "d": "1",
+      "title": "Explain common operating system (OS) types and their purposes",
+      "roi": false,
+      "confuse": false,
+      "kind": "recall",
+      "tip": "Know Windows editions (Home vs Pro vs Enterprise: BitLocker, Domain Join, RDP host, Group Policy), Workstation vs Server OS, and 32-bit vs 64-bit.",
+      "checklist": [
+        "Windows Home vs Pro vs Enterprise",
+        "BitLocker & Domain Join",
+        "Workstation vs Server OS",
+        "32-bit (x86) vs 64-bit (x64)"
+      ]
+    },
+    {
+      "id": "1.2",
+      "d": "1",
+      "title": "Perform OS installations and upgrades in a diverse environment",
+      "roi": true,
+      "confuse": true,
+      "kind": "scenario",
+      "tip": "Clean install vs in-place upgrade; boot methods (USB, PXE, optical); GPT/UEFI (>2TB, up to 128 partitions) vs MBR (2TB max, 4 primary).",
+      "checklist": [
+        "In-place upgrade vs Clean install",
+        "PXE network boot",
+        "UEFI & GPT vs BIOS & MBR",
+        "NTFS vs exFAT vs FAT32 vs ext4"
+      ]
+    },
+    {
+      "id": "1.3",
+      "d": "1",
+      "title": "Use Microsoft Windows OS features and administrative tools (GUI)",
+      "roi": true,
+      "confuse": true,
+      "kind": "scenario",
+      "tip": "Know which GUI tool fits the job: Computer Management, Disk Management, Local Users and Groups, Performance Monitor, System Information (msinfo32).",
+      "checklist": [
+        "Disk Management",
+        "Performance Monitor",
+        "System Information (msinfo32)",
+        "Local Users & Groups (lusrmgr.msc)"
+      ]
+    },
+    {
+      "id": "1.4",
+      "d": "1",
+      "title": "Use Microsoft Windows OS features and tools (MMC / Utilities)",
+      "roi": true,
+      "confuse": true,
+      "kind": "scenario",
+      "tip": "Match the symptom to the snap-in: devmgmt.msc (drivers), services.msc (background services), eventvwr.msc (logs), taskmgr (processes), msconfig (startup), regedit (registry).",
+      "checklist": [
+        "Event Viewer (eventvwr.msc)",
+        "Services (services.msc)",
+        "Task Manager",
+        "Device Manager (devmgmt.msc)",
+        "Registry Editor (regedit)"
+      ]
+    },
+    {
+      "id": "1.5",
+      "d": "1",
+      "title": "Use the appropriate Microsoft command-line tools",
+      "roi": true,
+      "confuse": true,
+      "kind": "scenario",
+      "tip": "ALWAYS type 'help' or '<command> /?' first in a CLI PBQ. Know ipconfig, ping, tracert, netstat, nslookup, sfc, chkdsk, dism, gpupdate, gpresult, taskkill, robocopy, shutdown.",
+      "checklist": [
+        "help / /? (CLI tradecraft)",
+        "ipconfig /all /flushdns /release /renew",
+        "sfc /scannow & dism",
+        "chkdsk /f /r",
+        "netstat -ano",
+        "gpupdate /force & gpresult /r",
+        "taskkill /PID /F"
+      ]
+    },
+    {
+      "id": "1.6",
+      "d": "1",
+      "title": "Configure Microsoft Windows settings",
+      "roi": false,
+      "confuse": false,
+      "kind": "scenario",
+      "tip": "Control Panel vs Settings app: Power Options (Sleep vs Hibernate), Indexing Options, System Properties (Virtual Memory/Pagefile), Windows Defender Firewall.",
+      "checklist": [
+        "Power Options (Sleep vs Hibernate)",
+        "Virtual Memory / Pagefile",
+        "Windows Defender Firewall",
+        "Indexing & File Explorer options"
+      ]
+    },
+    {
+      "id": "1.7",
+      "d": "1",
+      "title": "Configure Microsoft Windows networking features on a client/desktop",
+      "roi": true,
+      "confuse": false,
+      "kind": "scenario",
+      "tip": "Workgroup vs Domain, Network Profiles (Public = strict/no discovery vs Private = sharing allowed), Proxy settings, VPN client, Mapped Network Drives (UNC \\\\server\\share).",
+      "checklist": [
+        "Public vs Private network profile",
+        "Domain vs Workgroup",
+        "Mapped drives & UNC paths",
+        "Proxy & VPN settings"
+      ]
+    },
+    {
+      "id": "1.8",
+      "d": "1",
+      "title": "Explain common features and tools of the macOS desktop OS",
+      "roi": false,
+      "confuse": true,
+      "kind": "recall",
+      "tip": "Time Machine (backups), Spotlight (search), Keychain (passwords), Terminal (CLI), Disk Utility (drives), Force Quit (Option+Cmd+Esc), Mission Control, FileVault (disk encryption).",
+      "checklist": [
+        "Time Machine",
+        "FileVault",
+        "Spotlight & Finder",
+        "Keychain",
+        "Disk Utility",
+        "Force Quit"
+      ]
+    },
+    {
+      "id": "1.9",
+      "d": "1",
+      "title": "Identify common features and tools of the Linux client/desktop OS",
+      "roi": true,
+      "confuse": true,
+      "kind": "scenario",
+      "tip": "Know core CLI commands: ls, cd, pwd, cp, mv, rm, chmod (permissions), chown (ownership), sudo (elevate), grep (search text), ps/top (processes), kill, apt/dnf (packages), ip/ifconfig.",
+      "checklist": [
+        "chmod (permissions) vs chown (owner)",
+        "sudo & su",
+        "grep (search inside files)",
+        "ps & kill",
+        "apt / dnf package managers",
+        "man / --help"
+      ]
+    },
+    {
+      "id": "1.10",
+      "d": "1",
+      "title": "Install applications according to requirements",
+      "roi": false,
+      "confuse": false,
+      "kind": "scenario",
+      "tip": "Verify OS version, 32/64-bit architecture, RAM/storage minimums, licensing, and local administrator rights before installing.",
+      "checklist": [
+        "System & OS requirements",
+        "Compatibility mode",
+        "Admin elevation",
+        "Licensing compliance"
+      ]
+    },
+    {
+      "id": "1.11",
+      "d": "1",
+      "title": "Install and configure cloud-based productivity tools",
+      "roi": false,
+      "confuse": false,
+      "kind": "recall",
+      "tip": "Microsoft 365 / Google Workspace: cloud drive sync, Single Sign-On (SSO), MFA, collaboration sharing permissions, and license assignment.",
+      "checklist": [
+        "Cloud storage sync",
+        "SSO & MFA",
+        "Sharing permissions",
+        "Web vs desktop clients"
+      ]
+    },
+    {
+      "id": "2.1",
+      "d": "2",
+      "title": "Summarize various security measures and their purposes",
+      "roi": true,
+      "confuse": true,
+      "kind": "recall",
+      "tip": "Physical security (mantrap/access control vestibule, bollards, badge readers, biometric locks, camera/CCTV, cable locks) vs logical security (MFA, ACLs, Principle of Least Privilege).",
+      "checklist": [
+        "Access control vestibule (mantrap)",
+        "MFA factors (know/have/are)",
+        "Principle of Least Privilege",
+        "Zero Trust & Defense in Depth"
+      ]
+    },
+    {
+      "id": "2.2",
+      "d": "2",
+      "title": "Configure and apply basic Microsoft Windows OS security settings",
+      "roi": true,
+      "confuse": true,
+      "kind": "scenario",
+      "tip": "Over the network, combine Share + NTFS permissions and the MOST restrictive wins. BitLocker = full disk encryption (needs TPM); EFS = individual files/folders on NTFS. Know UAC and Standard vs Admin accounts.",
+      "checklist": [
+        "Share + NTFS = Most Restrictive",
+        "BitLocker (full disk) vs EFS (files)",
+        "UAC (User Account Control)",
+        "Standard vs Administrator accounts"
+      ]
+    },
+    {
+      "id": "2.3",
+      "d": "2",
+      "title": "Compare and contrast wireless security protocols and authentication methods",
+      "roi": true,
+      "confuse": true,
+      "kind": "recall",
+      "tip": "WPA3 (SAE, strongest) > WPA2 (AES/CCMP) > WPA (TKIP, deprecated) > WEP (broken). Enterprise mode uses 802.1X + RADIUS server; Personal uses PSK.",
+      "checklist": [
+        "WPA3 (SAE) vs WPA2 (AES)",
+        "TKIP & WEP (legacy/insecure)",
+        "802.1X & RADIUS (Enterprise)",
+        "PSK (Personal)"
+      ]
+    },
+    {
+      "id": "2.4",
+      "d": "2",
+      "title": "Summarize types of malware and tools/methods for detection, removal, and prevention",
+      "roi": true,
+      "confuse": true,
+      "kind": "recall",
+      "tip": "Trojan (disguised as legit), Rootkit (hides deep in OS/kernel), Ransomware (encrypts for payment), Worm (self-replicates over network), Spyware/Keylogger, Fileless (lives in RAM).",
+      "checklist": [
+        "Trojan vs Rootkit",
+        "Ransomware",
+        "Worm vs Virus",
+        "Keylogger & Spyware",
+        "Fileless malware"
+      ]
+    },
+    {
+      "id": "2.5",
+      "d": "2",
+      "title": "Compare and contrast common social engineering attacks, threats, and vulnerabilities",
+      "roi": true,
+      "confuse": true,
+      "kind": "recall",
+      "tip": "Phishing (email), Spear Phishing (targeted), Whaling (executives), Vishing (voice/phone), Smishing (SMS text), Tailgating (following behind), Pretexting (fake story), Shoulder Surfing, Dumpster Diving.",
+      "checklist": [
+        "Phishing / Spear / Whaling",
+        "Vishing (voice) & Smishing (SMS)",
+        "Tailgating & Piggybacking",
+        "Pretexting & Impersonation",
+        "Zero-day & Unpatched OS"
+      ]
+    },
+    {
+      "id": "2.6",
+      "d": "2",
+      "title": "Implement procedures for basic SOHO malware removal",
+      "roi": true,
+      "confuse": true,
+      "kind": "scenario",
+      "tip": "MEMORIZE CompTIA's exact 7-step order: 1) Investigate & verify 2) Quarantine infected systems 3) Disable System Restore 4) Remediate (update AV, scan in Safe Mode) 5) Schedule scans & run updates 6) Enable System Restore & create restore point 7) Educate end user.",
+      "checklist": [
+        "1. Investigate & verify",
+        "2. Quarantine (disconnect network)",
+        "3. Disable System Restore",
+        "4. Remediate (Safe Mode/PE)",
+        "5. Schedule scans & updates",
+        "6. Re-enable System Restore",
+        "7. Educate end user"
+      ]
+    },
+    {
+      "id": "2.7",
+      "d": "2",
+      "title": "Apply workstation security options and hardening techniques",
+      "roi": false,
+      "confuse": false,
+      "kind": "scenario",
+      "tip": "Change default passwords, disable AutoRun/AutoPlay, enable screen lock timeout, configure account lockout threshold, set BIOS/UEFI password, disable unused USB ports.",
+      "checklist": [
+        "Disable AutoRun/AutoPlay",
+        "Account lockout & screen lock",
+        "BIOS/UEFI password",
+        "Disable unused services/ports"
+      ]
+    },
+    {
+      "id": "2.8",
+      "d": "2",
+      "title": "Apply common methods for securing mobile devices",
+      "roi": false,
+      "confuse": false,
+      "kind": "recall",
+      "tip": "Screen locks/biometrics, MDM enrollment, Remote Wipe, Locator/Find My, Geofencing, full device encryption, trusted app stores only (no sideloading).",
+      "checklist": [
+        "MDM & Remote Wipe",
+        "Biometrics & PIN",
+        "Geofencing",
+        "Disable sideloading"
+      ]
+    },
+    {
+      "id": "2.9",
+      "d": "2",
+      "title": "Compare and contrast common data destruction and disposal methods",
+      "roi": true,
+      "confuse": true,
+      "kind": "recall",
+      "tip": "Degaussing uses strong magnets and ONLY works on magnetic HDDs/tapes (NEVER SSDs). Physical destruction (shredding, crushing, incineration) works on SSDs and HDDs. Wiping/overwriting allows reuse; Quick Format does NOT securely erase.",
+      "checklist": [
+        "Degaussing = Magnetic HDD ONLY",
+        "Shredding/Crushing = SSD & HDD",
+        "Wiping/Sanitizing (reusable)",
+        "Standard/Quick Format (NOT secure)"
+      ]
+    },
+    {
+      "id": "2.10",
+      "d": "2",
+      "title": "Apply security settings on SOHO wireless and wired networks",
+      "roi": true,
+      "confuse": false,
+      "kind": "scenario",
+      "tip": "Change default router admin credentials, update firmware, disable WPS and UPnP, enable WPA2/WPA3, set up isolated Guest Network, adjust radio power, MAC filtering (weak alone).",
+      "checklist": [
+        "Change default admin password",
+        "Disable WPS & UPnP",
+        "Enable WPA2/WPA3",
+        "Update router firmware",
+        "Guest network isolation"
+      ]
+    },
+    {
+      "id": "2.11",
+      "d": "2",
+      "title": "Configure relevant security settings in a browser",
+      "roi": false,
+      "confuse": false,
+      "kind": "scenario",
+      "tip": "Verify HTTPS/valid certificates, block pop-ups, audit/remove untrusted extensions, clear cache & cookies, use private/incognito mode on shared PCs, enable built-in password manager carefully.",
+      "checklist": [
+        "Certificate warnings (HTTPS)",
+        "Pop-up blocker",
+        "Extensions audit",
+        "Clear cache & cookies"
+      ]
+    },
+    {
+      "id": "3.1",
+      "d": "3",
+      "title": "Troubleshoot common Windows OS problems",
+      "roi": true,
+      "confuse": false,
+      "kind": "scenario",
+      "tip": "BSOD (check stop code, recent driver/hardware), Boot loops (Startup Repair, bootrec /fixmbr /fixboot, Safe Mode), Corrupted system files (sfc /scannow, DISM), High CPU/RAM (Task Manager, Resource Monitor).",
+      "checklist": [
+        "BSOD & driver rollback",
+        "Safe Mode & Startup Repair",
+        "sfc /scannow & DISM",
+        "System Restore",
+        "Event Viewer logs"
+      ]
+    },
+    {
+      "id": "3.2",
+      "d": "3",
+      "title": "Troubleshoot common mobile OS and application issues",
+      "roi": false,
+      "confuse": false,
+      "kind": "scenario",
+      "tip": "App freezing (Force Close -> Clear Cache -> Update/Reinstall), Cannot install apps (check storage space), OS sluggish (reboot, check updates, factory reset as last resort).",
+      "checklist": [
+        "Force close & clear cache",
+        "Low storage space",
+        "OS & app updates",
+        "Factory reset (last resort)"
+      ]
+    },
+    {
+      "id": "3.3",
+      "d": "3",
+      "title": "Troubleshoot common mobile OS and application security issues",
+      "roi": false,
+      "confuse": false,
+      "kind": "scenario",
+      "tip": "Symptoms of mobile malware: unexpected pop-ups, rapid battery drain, sudden data usage spikes, overheating, spoofed apps, unauthorized root/jailbreak.",
+      "checklist": [
+        "Sudden data/battery spikes",
+        "Pop-ups & rogue apps",
+        "Revoke excessive permissions",
+        "Unauthorized root/jailbreak"
+      ]
+    },
+    {
+      "id": "3.4",
+      "d": "3",
+      "title": "Troubleshoot common personal computer (PC) security issues",
+      "roi": true,
+      "confuse": false,
+      "kind": "scenario",
+      "tip": "Browser redirection (check hosts file, proxy settings, rogue extensions), disabled antivirus, fake AV scareware alerts, untrusted SSL cert warnings (check system clock too!).",
+      "checklist": [
+        "Browser redirection & hosts file",
+        "Rogue proxy settings",
+        "Disabled AV / Firewall",
+        "Fake AV alerts & cert warnings"
+      ]
+    },
+    {
+      "id": "4.1",
+      "d": "4",
+      "title": "Implement best practices associated with documentation and support systems",
+      "roi": false,
+      "confuse": false,
+      "kind": "recall",
+      "tip": "Ticketing systems (track incidents), SOPs (Standard Operating Procedures), Knowledge Base (KB), Asset Management/Inventory, Network Topology Diagrams, Acceptable Use Policy (AUP).",
+      "checklist": [
+        "Ticketing & Incident logs",
+        "SOPs & Knowledge Base",
+        "Asset management",
+        "AUP & NDA"
+      ]
+    },
+    {
+      "id": "4.2",
+      "d": "4",
+      "title": "Apply change management procedures",
+      "roi": true,
+      "confuse": true,
+      "kind": "recall",
+      "tip": "Structured process: Documented Change Request -> Scope & Risk Analysis -> Change Advisory Board (CAB) approval -> Sandbox testing -> Rollback/Backout plan -> End-user notification -> Implement & Document.",
+      "checklist": [
+        "Change Advisory Board (CAB)",
+        "Risk analysis & Scope",
+        "Rollback / Backout plan",
+        "Sandbox testing",
+        "End-user acceptance"
+      ]
+    },
+    {
+      "id": "4.3",
+      "d": "4",
+      "title": "Implement workstation backup and recovery methods",
+      "roi": true,
+      "confuse": true,
+      "kind": "recall",
+      "tip": "Full (everything, clears archive bit), Incremental (changes since LAST backup of any kind, fastest backup, slowest restore), Differential (changes since last FULL backup, faster restore than incremental). 3-2-1 rule.",
+      "checklist": [
+        "Full vs Incremental vs Differential",
+        "3-2-1 Backup Rule",
+        "Off-site / Cloud backup",
+        "Test restores regularly"
+      ]
+    },
+    {
+      "id": "4.4",
+      "d": "4",
+      "title": "Use common safety procedures",
+      "roi": false,
+      "confuse": false,
+      "kind": "recall",
+      "tip": "Disconnect power before opening case; use ESD strap/mat (NEVER wear ESD strap inside a PSU or CRT monitor); lift with knees; consult SDS (Safety Data Sheet) for chemicals/batteries.",
+      "checklist": [
+        "ESD strap & mat",
+        "NEVER ESD strap on PSU/CRT",
+        "Disconnect power first",
+        "Safety Data Sheet (SDS)"
+      ]
+    },
+    {
+      "id": "4.5",
+      "d": "4",
+      "title": "Summarize environmental impacts and local environmental controls",
+      "roi": false,
+      "confuse": false,
+      "kind": "recall",
+      "tip": "Humidity control (45\u201355%: too low = ESD, too high = condensation), temperature/HVAC, proper e-waste disposal for batteries/toner, UPS (battery backup) vs Surge Suppressor (spikes only).",
+      "checklist": [
+        "UPS vs Surge Suppressor",
+        "Humidity (ESD vs condensation)",
+        "Battery & toner disposal",
+        "HVAC & airflow"
+      ]
+    },
+    {
+      "id": "4.6",
+      "d": "4",
+      "title": "Explain the importance of prohibited content/activity and privacy, licensing, and policy concepts",
+      "roi": true,
+      "confuse": true,
+      "kind": "scenario",
+      "tip": "If you encounter illegal/prohibited content: DO NOT delete it or investigate further\u2014follow incident response: secure/preserve the evidence, document everything, and report through the chain of command. Know Chain of Custody & PII.",
+      "checklist": [
+        "Incident response for prohibited content",
+        "Preserve evidence & Chain of Custody",
+        "Report to chain of command",
+        "PII & Licensing (EULA/DRM)"
+      ]
+    },
+    {
+      "id": "4.7",
+      "d": "4",
+      "title": "Use proper communication techniques and professionalism",
+      "roi": false,
+      "confuse": false,
+      "kind": "scenario",
+      "tip": "Avoid jargon, stay calm with angry users, don't dismiss their problem, set realistic timelines, follow up to verify satisfaction, respect privacy/confidentiality.",
+      "checklist": [
+        "Avoid technical jargon",
+        "Active listening & empathy",
+        "Set clear expectations",
+        "Follow up"
+      ]
+    },
+    {
+      "id": "4.8",
+      "d": "4",
+      "title": "Explain the basics of scripting",
+      "roi": true,
+      "confuse": true,
+      "kind": "recall",
+      "tip": "Know file extensions: .bat (Windows Batch), .ps1 (PowerShell), .sh (Linux/macOS Bash), .py (Python), .js (JavaScript), .vbs (VBScript). Know basic constructs: variables, loops, conditionals, comments.",
+      "checklist": [
+        ".bat (Batch) & .ps1 (PowerShell)",
+        ".sh (Bash) & .py (Python)",
+        ".js (JS) & .vbs (VBScript)",
+        "Variables, Loops, Conditionals"
+      ]
+    },
+    {
+      "id": "4.9",
+      "d": "4",
+      "title": "Use remote access technologies",
+      "roi": false,
+      "confuse": false,
+      "kind": "recall",
+      "tip": "RDP (TCP 3389, Windows GUI), SSH (TCP 22, encrypted CLI), VNC (cross-platform GUI), VPN (encrypted network tunnel), RMM (Remote Monitoring & Management), Quick Assist / MSRA.",
+      "checklist": [
+        "RDP (3389) vs VNC",
+        "SSH (22) encrypted CLI",
+        "VPN tunnel",
+        "RMM & Screen sharing"
+      ]
+    },
+    {
+      "id": "4.10",
+      "d": "4",
+      "title": "Explain basic concepts related to artificial intelligence (AI)",
+      "roi": false,
+      "confuse": false,
+      "kind": "recall",
+      "tip": "Understand AI assistants/LLMs, hallucinations (confident wrong answers), prompt injection, and data privacy/PII risks (never paste proprietary code or customer PII into public AI tools).",
+      "checklist": [
+        "PII / Proprietary data risks",
+        "AI hallucinations",
+        "Verify AI outputs",
+        "Company AI Acceptable Use Policy"
+      ]
+    }
+  ],
+  "acronyms": [
+    {
+      "a": "SFC",
+      "x": "System File Checker",
+      "u": "Windows CLI tool (sfc /scannow) that scans and repairs corrupted system files.",
+      "s": "A Windows PC has missing system DLLs; a tech runs this CLI command to repair them."
+    },
+    {
+      "a": "DISM",
+      "x": "Deployment Image Servicing and Management",
+      "u": "Windows CLI tool that repairs the Windows system image when SFC alone cannot fix corruption.",
+      "s": "sfc /scannow fails to repair corrupt files, so the tech repairs the underlying Windows image with this tool."
+    },
+    {
+      "a": "CHKDSK",
+      "x": "Check Disk",
+      "u": "Windows CLI utility (chkdsk /f /r) that checks a drive for file system errors and bad sectors.",
+      "s": "A workstation has file system corruption on drive C:; a tech schedules this command to run at next reboot."
+    },
+    {
+      "a": "UAC",
+      "x": "User Account Control",
+      "u": "Windows security prompt requiring elevation before allowing administrative changes.",
+      "s": "A standard user tries to install an app and gets a dimmed screen asking for admin credentials."
+    },
+    {
+      "a": "EFS",
+      "x": "Encrypting File System",
+      "u": "Windows NTFS feature that encrypts individual files and folders.",
+      "s": "A user encrypts a single confidential folder on an NTFS drive rather than the entire disk."
+    },
+    {
+      "a": "NTFS",
+      "x": "New Technology File System",
+      "u": "Primary Windows file system supporting file-level permissions, encryption (EFS), and large volumes.",
+      "s": "A tech formats a Windows boot drive so it supports granular folder permissions and BitLocker."
+    },
+    {
+      "a": "MBR",
+      "x": "Master Boot Record",
+      "u": "Legacy disk partitioning scheme limited to 2 TB drives and 4 primary partitions.",
+      "s": "A tech cannot use more than 2 TB of a new 4 TB drive because it was initialized with this legacy partition style."
+    },
+    {
+      "a": "GPT",
+      "x": "GUID Partition Table",
+      "u": "Modern UEFI partitioning scheme supporting drives over 2 TB and up to 128 partitions.",
+      "s": "A 4 TB boot drive requires UEFI and this modern partition table to access its full capacity."
+    },
+    {
+      "a": "PXE",
+      "x": "Preboot Execution Environment",
+      "u": "Allows a PC to boot and install an OS over the network without a USB or DVD.",
+      "s": "A technician images 30 new desktops simultaneously directly from a network deployment server."
+    },
+    {
+      "a": "MMC",
+      "x": "Microsoft Management Console",
+      "u": "Framework hosting Windows administrative snap-ins like Device Manager, Event Viewer, and Services.",
+      "s": "An admin opens a custom console window combining Disk Management and Event Viewer snap-ins."
+    },
+    {
+      "a": "UNC",
+      "x": "Universal Naming Convention",
+      "u": "Standard Windows network share path format (\\\\ServerName\\ShareName).",
+      "s": "A technician maps a network drive using the path \\\\FILESRV01\\Accounting."
+    },
+    {
+      "a": "GPO",
+      "x": "Group Policy Object",
+      "u": "Active Directory policy collection used to centrally enforce Windows settings and security rules.",
+      "s": "An admin runs gpupdate /force after deploying a new domain-wide password policy."
+    },
+    {
+      "a": "BSOD",
+      "x": "Blue Screen of Death",
+      "u": "Windows stop error crash screen indicating a critical kernel, driver, or hardware failure.",
+      "s": "Right after installing a new graphics driver, Windows crashes to a stop code screen."
+    },
+    {
+      "a": "MFA",
+      "x": "Multifactor Authentication",
+      "u": "Requires two or more different authentication factors (something you know, have, or are).",
+      "s": "Logging in requires both a password and a rotating 6-digit code from a smartphone authenticator app."
+    },
+    {
+      "a": "SSO",
+      "x": "Single Sign-On",
+      "u": "Lets a user authenticate once to access multiple connected applications.",
+      "s": "Employees sign in once each morning and automatically have access to email, HR, and CRM apps."
+    },
+    {
+      "a": "WPA3",
+      "x": "Wi-Fi Protected Access 3",
+      "u": "Strongest modern Wi-Fi security standard using SAE to protect against offline password guessing.",
+      "s": "A security audit recommends upgrading SOHO Wi-Fi from WPA2 to this current standard."
+    },
+    {
+      "a": "RADIUS",
+      "x": "Remote Authentication Dial-In User Service",
+      "u": "Central AAA server used with 802.1X to authenticate enterprise Wi-Fi and VPN users.",
+      "s": "An enterprise wireless network requires each employee to log in with their Active Directory username and password."
+    },
+    {
+      "a": "WPS",
+      "x": "Wi-Fi Protected Setup",
+      "u": "Push-button/PIN Wi-Fi pairing feature that is vulnerable to brute-force attacks and should be disabled.",
+      "s": "A SOHO router hardening checklist says to disable this PIN-based wireless pairing feature."
+    },
+    {
+      "a": "UPnP",
+      "x": "Universal Plug and Play",
+      "u": "Allows LAN devices to automatically open router firewall ports; should be disabled for security.",
+      "s": "A game console automatically opens inbound firewall ports on a home router without admin approval."
+    },
+    {
+      "a": "EDR",
+      "x": "Endpoint Detection and Response",
+      "u": "Advanced endpoint security agent that continuously monitors, detects, and isolates threats.",
+      "s": "A SOC analyst uses this endpoint agent to isolate a compromised laptop from the corporate network."
+    },
+    {
+      "a": "ACL",
+      "x": "Access Control List",
+      "u": "List of permissions or firewall rules defining who or what traffic is allowed or denied.",
+      "s": "An admin reviews NTFS permissions on a folder to see which groups are explicitly denied access."
+    },
+    {
+      "a": "DLP",
+      "x": "Data Loss Prevention",
+      "u": "Tools and policies that stop sensitive data (like SSNs or credit cards) from leaving the network.",
+      "s": "An email system automatically blocks an outbound message containing 500 customer credit card numbers."
+    },
+    {
+      "a": "PII",
+      "x": "Personally Identifiable Information",
+      "u": "Any data that can identify a specific individual (SSN, full name + DOB, home address).",
+      "s": "A company policy forbids pasting customer names and Social Security numbers into public AI chatbots."
+    },
+    {
+      "a": "PHI",
+      "x": "Protected Health Information",
+      "u": "Medical and health records protected under privacy laws like HIPAA.",
+      "s": "A clinic encrypts all laptops because they store patient diagnoses and treatment histories."
+    },
+    {
+      "a": "CAB",
+      "x": "Change Advisory Board",
+      "u": "Committee that reviews, assesses risk, and approves IT changes before production deployment.",
+      "s": "Before upgrading a core database server, the admin submits the change request and rollback plan to this board."
+    },
+    {
+      "a": "SOP",
+      "x": "Standard Operating Procedure",
+      "u": "Step-by-step written instructions for performing routine IT tasks consistently.",
+      "s": "A new help desk technician follows a documented step-by-step guide to onboard a new employee."
+    },
+    {
+      "a": "AUP",
+      "x": "Acceptable Use Policy",
+      "u": "Document defining what employees are allowed and prohibited from doing on company IT systems.",
+      "s": "New hires sign a policy agreeing not to install unauthorized software or browse prohibited sites at work."
+    },
+    {
+      "a": "NDA",
+      "x": "Non-Disclosure Agreement",
+      "u": "Legal contract prohibiting sharing confidential or proprietary information.",
+      "s": "A contractor signs a confidentiality agreement before gaining access to proprietary source code."
+    },
+    {
+      "a": "EULA",
+      "x": "End-User License Agreement",
+      "u": "Software license contract specifying how a user is legally permitted to install and use an app.",
+      "s": "A tech checks whether a software license permits installing the program on two computers or only one."
+    },
+    {
+      "a": "DRM",
+      "x": "Digital Rights Management",
+      "u": "Technical controls that restrict copying or unauthorized sharing of copyrighted digital media.",
+      "s": "A purchased e-book refuses to open on an unauthorized device due to copy-protection controls."
+    },
+    {
+      "a": "ESD",
+      "x": "Electrostatic Discharge",
+      "u": "Static electricity shock that can silently damage sensitive computer components.",
+      "s": "A technician attaches a grounding wrist strap before replacing RAM inside a desktop PC."
+    },
+    {
+      "a": "SDS",
+      "x": "Safety Data Sheet",
+      "u": "Document detailing safe handling, first aid, and disposal of hazardous materials.",
+      "s": "A tech checks this document before cleaning up a leaked battery or chemical solvent."
+    },
+    {
+      "a": "UPS",
+      "x": "Uninterruptible Power Supply",
+      "u": "Battery backup that keeps computers running during a power outage so they can shut down cleanly.",
+      "s": "A server stays online for 15 minutes during a blackout so the admin can power it off safely."
+    },
+    {
+      "a": "RDP",
+      "x": "Remote Desktop Protocol",
+      "u": "Microsoft protocol (TCP 3389) for graphical remote control of a Windows desktop.",
+      "s": "A help desk tech connects graphically to an employee's Windows Pro workstation from another floor."
+    },
+    {
+      "a": "SSH",
+      "x": "Secure Shell",
+      "u": "Encrypted command-line remote administration protocol (TCP 22).",
+      "s": "An admin securely connects to a Linux server's terminal over TCP port 22."
+    },
+    {
+      "a": "VNC",
+      "x": "Virtual Network Computing",
+      "u": "Cross-platform graphical remote desktop sharing protocol.",
+      "s": "A technician remotely views and controls a Linux desktop's GUI from a Windows workstation."
+    },
+    {
+      "a": "RMM",
+      "x": "Remote Monitoring and Management",
+      "u": "MSP agent platform for remote patching, alerting, scripting, and remote control across client fleets.",
+      "s": "A managed service provider pushes Windows patches and monitors disk health across 400 client PCs."
+    },
+    {
+      "a": "MDM",
+      "x": "Mobile Device Management",
+      "u": "Central platform to enforce policies, push apps, and remotely wipe company smartphones and tablets.",
+      "s": "An employee loses their work phone, and IT triggers a remote wipe from this central console."
+    },
+    {
+      "a": "CLI",
+      "x": "Command-Line Interface",
+      "u": "Text-based terminal environment (CMD, PowerShell, Bash) for running administrative commands.",
+      "s": "A technician opens a terminal window to run ipconfig and netstat instead of using GUI menus."
+    },
+    {
+      "a": "AI",
+      "x": "Artificial Intelligence",
+      "u": "Systems capable of tasks like text generation or pattern recognition; requires verification for hallucinations and PII protection.",
+      "s": "A tech uses a chatbot to draft a PowerShell script but manually verifies the code before running it."
+    }
+  ],
+  "clues": [
+    {
+      "o": "2.6",
+      "p": [
+        "A workstation is infected with ransomware.",
+        "The user is panicking and wants their files back today.",
+        "*The technician has already verified the infection and unplugged the PC from the network."
+      ],
+      "q": "According to CompTIA's malware removal steps, what should the technician do NEXT?",
+      "a": [
+        "Disable System Restore",
+        "Educate the end user",
+        "Enable System Restore",
+        "Schedule regular scans"
+      ],
+      "w": "CompTIA's 7-step order: 1) Investigate 2) Quarantine (unplugged) 3) Disable System Restore 4) Remediate 5) Schedule scans/updates 6) Re-enable System Restore 7) Educate.",
+      "x": "Never skip straight to educating the user or re-enabling System Restore before disabling restore points and remediating."
+    },
+    {
+      "o": "2.9",
+      "p": [
+        "A company is retiring 20 finance laptops.",
+        "*All 20 laptops use NVMe SSDs.",
+        "The data must be completely unrecoverable before recycling."
+      ],
+      "q": "Which data destruction method should be used?",
+      "a": [
+        "Physical destruction (shredding or crushing)",
+        "Degaussing",
+        "Quick format",
+        "Deleting the partitions"
+      ],
+      "w": "Degaussing uses magnets and ONLY works on magnetic drives (HDDs/tapes)\u2014never SSDs. Physical destruction guarantees unrecoverability on flash storage.",
+      "x": "Degaussing is CompTIA's favorite trap whenever the stem specifies an SSD."
+    },
+    {
+      "o": "2.2",
+      "p": [
+        "A shared folder on a Windows server has Share permissions set to Full Control for the Sales group.",
+        "*The NTFS permissions on the same folder are set to Read for the Sales group."
+      ],
+      "q": "What effective permission does a Sales user have when accessing the folder over the network?",
+      "a": [
+        "Read",
+        "Full Control",
+        "Modify",
+        "Write"
+      ],
+      "w": "When combining Share and NTFS permissions over the network, the MOST restrictive permission always wins.",
+      "x": "Share permissions only apply over the network, and they never override stricter NTFS permissions."
+    },
+    {
+      "o": "1.5",
+      "p": [
+        "A Windows PC cannot open an internal intranet site by its hostname, even though the server's IP was updated an hour ago.",
+        "*The technician suspects stale DNS records are cached locally on the workstation."
+      ],
+      "q": "Which command should the technician run?",
+      "a": [
+        "ipconfig /flushdns",
+        "ipconfig /release",
+        "sfc /scannow",
+        "netstat -ano"
+      ],
+      "w": "ipconfig /flushdns clears the local Windows DNS resolver cache so the PC queries the DNS server fresh.",
+      "x": "Watch the switches: /release drops the DHCP IP address, while /flushdns clears cached DNS names."
+    },
+    {
+      "o": "1.9",
+      "p": [
+        "A Linux admin wrote a new shell script named cleanup.sh.",
+        "The admin already owns the file.",
+        "*When trying to run ./cleanup.sh, Linux returns 'Permission denied'."
+      ],
+      "q": "Which command fixes this?",
+      "a": [
+        "chmod +x cleanup.sh",
+        "chown +x cleanup.sh",
+        "grep cleanup.sh",
+        "apt install cleanup.sh"
+      ],
+      "w": "chmod changes file permissions (+x adds execute permission). chown only changes file ownership.",
+      "x": "Don't confuse chmod (mode/permissions) with chown (owner). The stem already says the admin owns the file."
+    },
+    {
+      "o": "4.3",
+      "p": [
+        "A small business runs a Full backup every Sunday night.",
+        "They want the FASTEST possible nightly backups Monday through Friday.",
+        "*Restore time is less important than minimizing nightly backup window and storage."
+      ],
+      "q": "Which backup type should be scheduled Monday through Friday?",
+      "a": [
+        "Incremental",
+        "Differential",
+        "Full",
+        "Synthetic full"
+      ],
+      "w": "Incremental backs up only what changed since the LAST backup of any kind, making nightly backups fastest and smallest (at the cost of slower restores).",
+      "x": "Differential backs up everything since Sunday's Full backup\u2014faster to restore, but grows larger each night."
+    },
+    {
+      "o": "4.6",
+      "p": [
+        "While repairing a user's company laptop, a technician discovers clearly illegal images in a local folder.",
+        "The technician wants to fix the laptop quickly and close the ticket.",
+        "*Company policy requires strict incident response handling for prohibited content."
+      ],
+      "q": "What should the technician do FIRST?",
+      "a": [
+        "Preserve the evidence, document findings, and report through the chain of command",
+        "Delete the illegal files immediately",
+        "Confront the employee directly",
+        "Format the hard drive and reinstall Windows"
+      ],
+      "w": "Never delete evidence or confront the user\u2014preserve the device/evidence, maintain chain of custody, document, and escalate to management/HR/legal.",
+      "x": "Deleting files destroys legal evidence and violates incident response procedures."
+    },
+    {
+      "o": "4.4",
+      "p": [
+        "A technician is preparing to open a desktop power supply unit (PSU) that has been unplugged for 5 minutes.",
+        "The technician reaches for an ESD wrist strap.",
+        "*Internal PSU capacitors can hold a lethal electrical charge even when unplugged."
+      ],
+      "q": "What is the correct safety action?",
+      "a": [
+        "Do NOT open the PSU and do NOT wear an ESD wrist strap when working near high-voltage components",
+        "Attach the ESD wrist strap to the case before opening the PSU",
+        "Wear rubber gloves and open the PSU anyway",
+        "Spray compressed air inside the PSU while plugged in"
+      ],
+      "w": "PSUs are field-replaceable units (FRUs)\u2014replace the whole unit, never open them, and never wear an ESD strap around high-voltage capacitors (PSU/CRT).",
+      "x": "ESD straps ground you, which increases electrocution risk near high-voltage capacitors."
+    },
+    {
+      "o": "2.2",
+      "p": [
+        "A traveling executive needs their entire Windows Pro laptop hard drive encrypted in case the laptop is stolen at an airport.",
+        "*The laptop has a TPM 2.0 chip enabled in UEFI."
+      ],
+      "q": "Which Windows feature should be enabled?",
+      "a": [
+        "BitLocker",
+        "EFS (Encrypting File System)",
+        "UAC",
+        "Windows Defender Firewall"
+      ],
+      "w": "BitLocker provides full-disk encryption and leverages the TPM chip to protect the encryption keys.",
+      "x": "EFS only encrypts individual files/folders on NTFS, not the entire OS drive."
+    },
+    {
+      "o": "4.2",
+      "p": [
+        "An admin is about to push a major firewall update during a Sunday maintenance window.",
+        "The Change Advisory Board (CAB) approved the risk analysis.",
+        "*Management asks how the team will recover if the update breaks VPN access for Monday morning."
+      ],
+      "q": "Which part of the change management plan answers this?",
+      "a": [
+        "Rollback (backout) plan",
+        "End-user acceptance",
+        "Scope of change",
+        "Acceptable Use Policy"
+      ],
+      "w": "A rollback/backout plan documents the exact steps to revert to the last known good state if a change fails.",
+      "x": "Risk analysis identifies what could go wrong; the rollback plan details how to undo it."
+    },
+    {
+      "o": "1.8",
+      "p": [
+        "A macOS user wants to automatically back up their MacBook to an external USB drive every hour.",
+        "*They want to restore individual deleted files from yesterday using a built-in macOS tool."
+      ],
+      "q": "Which macOS feature should be configured?",
+      "a": [
+        "Time Machine",
+        "FileVault",
+        "Spotlight",
+        "Keychain"
+      ],
+      "w": "Time Machine is macOS's built-in incremental backup and restore utility.",
+      "x": "FileVault is macOS full-disk encryption; Keychain stores passwords; Spotlight is search."
+    },
+    {
+      "o": "3.4",
+      "p": [
+        "A user opens Chrome and types bank.com, but the browser always redirects to a suspicious look-alike IP address.",
+        "Other PCs on the same office network open bank.com normally.",
+        "*Clearing browser cache and checking extensions did not fix the redirect."
+      ],
+      "q": "Where should the technician check NEXT on that PC?",
+      "a": [
+        "The local hosts file (and proxy settings)",
+        "The office DHCP server",
+        "The user's monitor resolution",
+        "The laptop's BIOS password"
+      ],
+      "w": "Malware frequently hijacks the local Windows hosts file (C:\\Windows\\System32\\drivers\\etc\\hosts) to redirect legitimate domains to malicious IPs.",
+      "x": "Because other PCs on the same network work fine, the issue is local to that one PC\u2014not the network's DNS or DHCP server."
+    },
+    {
+      "o": "2.3",
+      "p": [
+        "A company is upgrading its office Wi-Fi security.",
+        "*Every employee must authenticate using their own individual Active Directory username and password rather than a shared Wi-Fi passphrase."
+      ],
+      "q": "Which wireless authentication method should be deployed?",
+      "a": [
+        "WPA2/WPA3-Enterprise with 802.1X / RADIUS",
+        "WPA2-Personal (PSK)",
+        "WEP with MAC filtering",
+        "WPS PIN authentication"
+      ],
+      "w": "Enterprise mode uses 802.1X and a RADIUS server to authenticate each user with individual credentials.",
+      "x": "Personal (PSK) uses one shared passphrase for everyone."
+    },
+    {
+      "o": "1.4",
+      "p": [
+        "A Windows workstation's print jobs are stuck, and a tech wants to restart the Print Spooler background service.",
+        "*The tech wants to use the dedicated Windows GUI snap-in for background services."
+      ],
+      "q": "Which tool should the tech open?",
+      "a": [
+        "services.msc",
+        "devmgmt.msc",
+        "diskmgmt.msc",
+        "regedit"
+      ],
+      "w": "services.msc opens the Windows Services console where you can stop, start, or restart background services like Print Spooler.",
+      "x": "devmgmt.msc is for hardware drivers; diskmgmt.msc is for partitions."
+    },
+    {
+      "o": "4.10",
+      "p": [
+        "A junior technician is troubleshooting a tricky PowerShell script error.",
+        "They want to paste the script into a public web AI chatbot for help.",
+        "*The script contains hardcoded internal server IPs and customer Social Security numbers."
+      ],
+      "q": "What should the technician do FIRST?",
+      "a": [
+        "Remove all PII and proprietary data before using an approved AI tool",
+        "Paste the entire script as-is so the AI has full context",
+        "Share the company admin password with the AI",
+        "Email the script to a personal Gmail account"
+      ],
+      "w": "Never enter PII, credentials, or proprietary company data into public AI models\u2014sanitize prompts and follow the organization's AI Acceptable Use Policy.",
+      "x": "Even if the AI helps fix the script, leaking customer PII is a serious security breach."
+    },
+    {
+      "o": "3.1",
+      "p": [
+        "A Windows 11 PC fails to boot normally after a bad graphics driver update and keeps looping to a Blue Screen.",
+        "*The technician needs to boot Windows with minimal default drivers to roll back the graphics driver."
+      ],
+      "q": "Which startup option should be used?",
+      "a": [
+        "Safe Mode",
+        "Clean Install",
+        "PXE Boot",
+        "Hibernate"
+      ],
+      "w": "Safe Mode starts Windows with only basic drivers and minimal services so you can roll back or uninstall the faulty driver.",
+      "x": "A clean install erases everything\u2014always try Safe Mode and driver rollback first."
+    }
+  ],
+  "mixups": [
+    {
+      "name": "Scripting Extensions (.bat, .ps1, .sh, .py)",
+      "c": [
+        ".bat",
+        ".ps1",
+        ".sh",
+        ".py"
+      ],
+      "k": [
+        "Windows CMD batch script",
+        "Windows PowerShell script",
+        "Linux/macOS Bash shell script",
+        "Cross-platform Python script"
+      ],
+      "items": [
+        [
+          "An admin writes a script using Windows PowerShell cmdlets to automate Active Directory accounts. Which extension?",
+          1,
+          "PowerShell scripts always use .ps1."
+        ],
+        [
+          "A Linux sysadmin writes a Bash script to archive /var/log files nightly. Which extension?",
+          2,
+          "Linux/macOS Bash shell scripts use .sh."
+        ],
+        [
+          "A legacy login script runs simple Windows Command Prompt commands. Which extension?",
+          0,
+          "Windows batch files use .bat."
+        ],
+        [
+          "A security analyst writes a cross-platform log parser in Python. Which extension?",
+          3,
+          "Python scripts use .py."
+        ]
+      ]
+    },
+    {
+      "name": "Social Engineering (Phishing, Vishing, Smishing, Whaling)",
+      "c": [
+        "Phishing",
+        "Vishing",
+        "Smishing",
+        "Whaling"
+      ],
+      "k": [
+        "Broad fraudulent email",
+        "Voice / phone call scam",
+        "SMS text message scam",
+        "Targeting C-level executives"
+      ],
+      "items": [
+        [
+          "An employee receives a fake package-delivery text message with a malicious link.",
+          2,
+          "SMS + Phishing = Smishing."
+        ],
+        [
+          "A scammer calls the help desk pretending to be a remote VP who forgot their MFA token.",
+          1,
+          "Voice + Phishing = Vishing."
+        ],
+        [
+          "An attacker sends a highly tailored wire-transfer email specifically to the company CEO.",
+          3,
+          "Targeting high-value executives = Whaling."
+        ],
+        [
+          "Thousands of users receive a generic email claiming their mailbox is full and asking them to click a login link.",
+          0,
+          "Broad, untargeted email lures = Phishing."
+        ]
+      ]
+    },
+    {
+      "name": "Malware Types (Trojan, Rootkit, Ransomware, Worm)",
+      "c": [
+        "Trojan",
+        "Rootkit",
+        "Ransomware",
+        "Worm"
+      ],
+      "k": [
+        "Disguised as legitimate software",
+        "Hides deep in OS/kernel to stay invisible",
+        "Encrypts files and demands payment",
+        "Self-replicates across networks without user clicks"
+      ],
+      "items": [
+        [
+          "A user downloads a 'free PDF converter' that secretly installs a backdoor.",
+          0,
+          "A Trojan disguises itself as useful software."
+        ],
+        [
+          "Malware spreads automatically from one unpatched workstation to 40 others on the LAN without anyone clicking a link.",
+          3,
+          "Worms self-replicate across networks automatically."
+        ],
+        [
+          "Every document on a file server is renamed with .locked and a note demands Bitcoin.",
+          2,
+          "Encrypting files for extortion = Ransomware."
+        ],
+        [
+          "Standard antivirus scans show clean because the malware modified low-level OS kernel files to conceal itself.",
+          1,
+          "Rootkits hide deep inside the OS to evade detection."
+        ]
+      ]
+    },
+    {
+      "name": "Data Destruction (Degaussing, Shredding, Wiping, Quick Format)",
+      "c": [
+        "Degaussing",
+        "Shredding / Crushing",
+        "Wiping / Overwriting",
+        "Quick Format"
+      ],
+      "k": [
+        "Magnetic field \u2014 HDDs/tapes ONLY",
+        "Physical destruction \u2014 works on SSDs & HDDs",
+        "Overwrites all sectors so drive can be reused",
+        "Removes file table only \u2014 NOT secure"
+      ],
+      "items": [
+        [
+          "A hospital must destroy retired NVMe SSDs so patient data can never be recovered.",
+          1,
+          "SSDs are flash memory; physical destruction (shredding/crushing) is required."
+        ],
+        [
+          "A data center wants to sanitize magnetic spinning HDDs rapidly using a strong electromagnetic field.",
+          0,
+          "Degaussing destroys magnetic media (HDDs/tapes), though it ruins the drive."
+        ],
+        [
+          "An office wants to securely erase a laptop drive and then redeploy the laptop to a new hire.",
+          2,
+          "Wiping/overwriting clears data while keeping the drive usable."
+        ],
+        [
+          "A tech clears a drive in 3 seconds, leaving the underlying file data recoverable with forensics tools.",
+          3,
+          "Quick format only resets the file allocation table."
+        ]
+      ]
+    },
+    {
+      "name": "Windows Admin Tools (Event Viewer, Services, Device Manager, Task Manager)",
+      "c": [
+        "Event Viewer",
+        "Services (services.msc)",
+        "Device Manager",
+        "Task Manager"
+      ],
+      "k": [
+        "System, Security, and Application logs",
+        "Start/stop background Windows services",
+        "Hardware drivers & yellow exclamation marks",
+        "Live CPU/RAM usage & kill frozen processes"
+      ],
+      "items": [
+        [
+          "A tech needs to inspect error logs from a crash that happened overnight.",
+          0,
+          "Event Viewer (eventvwr.msc) stores System, Application, and Security logs."
+        ],
+        [
+          "A new USB barcode scanner shows a yellow warning icon and needs a driver update.",
+          2,
+          "Device Manager (devmgmt.msc) manages hardware devices and drivers."
+        ],
+        [
+          "A background Print Spooler daemon is hung and needs to be restarted.",
+          1,
+          "Services (services.msc) controls background services."
+        ],
+        [
+          "A workstation is frozen at 99% CPU and the tech needs to see which app is spiking and end it.",
+          3,
+          "Task Manager shows live resource usage and lets you end processes."
+        ]
+      ]
+    },
+    {
+      "name": "Windows CLI Commands (ipconfig, sfc, chkdsk, netstat)",
+      "c": [
+        "ipconfig",
+        "sfc",
+        "chkdsk",
+        "netstat"
+      ],
+      "k": [
+        "IP settings & DNS cache",
+        "Repair corrupted Windows system files",
+        "Scan/repair disk & bad sectors",
+        "View active network connections & open ports"
+      ],
+      "items": [
+        [
+          "A tech wants to see which local process ID (PID) has an active connection to a suspicious foreign IP.",
+          3,
+          "netstat -ano shows active connections, ports, and owning PIDs."
+        ],
+        [
+          "A tech needs to clear a stale local DNS cache on a Windows workstation.",
+          0,
+          "ipconfig /flushdns clears the DNS cache."
+        ],
+        [
+          "System DLL files are corrupted and causing Windows crashes.",
+          1,
+          "sfc /scannow scans and repairs protected Windows system files."
+        ],
+        [
+          "A spinning hard drive has file system errors and suspected bad sectors.",
+          2,
+          "chkdsk /f /r fixes file system errors and locates bad sectors."
+        ]
+      ]
+    },
+    {
+      "name": "Linux CLI Commands (chmod, chown, grep, sudo)",
+      "c": [
+        "chmod",
+        "chown",
+        "grep",
+        "sudo"
+      ],
+      "k": [
+        "Change file permissions (rwx)",
+        "Change file owner / group",
+        "Search for text inside files",
+        "Run a single command as root/admin"
+      ],
+      "items": [
+        [
+          "A tech needs to search a 10,000-line /var/log/auth.log file for the word 'Failed'.",
+          2,
+          "grep searches for text patterns inside files."
+        ],
+        [
+          "A standard Linux user needs to install a package with root privileges for one command.",
+          3,
+          "sudo temporarily elevates a single command to root."
+        ],
+        [
+          "A script needs execute permission added so it can run.",
+          0,
+          "chmod modifies read/write/execute permissions."
+        ],
+        [
+          "A directory needs to be reassigned from user 'bob' to user 'alice'.",
+          1,
+          "chown changes file and directory ownership."
+        ]
+      ]
+    },
+    {
+      "name": "Backup Types (Full, Incremental, Differential)",
+      "c": [
+        "Full",
+        "Incremental",
+        "Differential"
+      ],
+      "k": [
+        "Copies everything; clears archive bit",
+        "Copies changes since LAST backup of any type",
+        "Copies changes since last FULL backup"
+      ],
+      "items": [
+        [
+          "Which backup type is FASTEST to run each night, but requires the full backup PLUS every nightly tape to restore?",
+          1,
+          "Incremental is fastest to back up, slowest to restore."
+        ],
+        [
+          "Which backup type grows larger each night, but only needs the Sunday Full plus the most recent night to restore?",
+          2,
+          "Differential only needs the last Full + the latest Differential."
+        ],
+        [
+          "Which backup copies every selected file regardless of whether it changed since yesterday?",
+          0,
+          "Full backs up everything."
+        ]
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "c2-1.1-1",
+      "o": "1.1",
+      "q": "A small business needs workstations that can join an Active Directory domain and use BitLocker full-disk encryption. Which Windows edition is the MINIMUM required?",
+      "tr": "Windows Home vs Pro features.",
+      "opts": [
+        {
+          "t": "Windows Pro",
+          "c": true,
+          "w": "Windows Pro adds Domain Join, BitLocker, Group Policy, and Remote Desktop hosting."
+        },
+        {
+          "t": "Windows Home",
+          "c": false,
+          "w": "Windows Home cannot join a domain and does not include full BitLocker."
+        },
+        {
+          "t": "Windows Home S Mode",
+          "c": false,
+          "w": "S Mode restricts apps to the Microsoft Store and lacks domain join."
+        },
+        {
+          "t": "Windows Mobile",
+          "c": false,
+          "w": "Not a desktop workstation edition."
+        }
+      ]
+    },
+    {
+      "id": "c2-1.2-1",
+      "o": "1.2",
+      "q": "A technician needs to deploy Windows 11 to 40 brand-new desktops simultaneously without walking around with USB flash drives. Which installation method is BEST?",
+      "tr": "Network OS deployment.",
+      "opts": [
+        {
+          "t": "PXE network boot",
+          "c": true,
+          "w": "PXE (Preboot Execution Environment) boots PCs over the network to pull an OS image from a deployment server."
+        },
+        {
+          "t": "In-place upgrade",
+          "c": false,
+          "w": "In-place upgrades require an existing OS on the drive."
+        },
+        {
+          "t": "Optical DVD install",
+          "c": false,
+          "w": "Requires physically inserting discs into every machine."
+        },
+        {
+          "t": "Recovery partition",
+          "c": false,
+          "w": "Brand-new blank drives do not have a recovery partition."
+        }
+      ]
+    },
+    {
+      "id": "c2-1.2-2",
+      "o": "1.2",
+      "q": "A technician installs a new 4 TB internal drive in a desktop, but Windows only lets them partition 2 TB of it. What is the MOST likely cause?",
+      "tr": "MBR 2 TB limit vs GPT.",
+      "opts": [
+        {
+          "t": "The drive was initialized as MBR instead of GPT",
+          "c": true,
+          "w": "MBR has a hard 2 TB limit; GPT supports drives larger than 2 TB."
+        },
+        {
+          "t": "The drive was formatted as NTFS instead of FAT32",
+          "c": false,
+          "w": "NTFS easily supports volumes larger than 2 TB; FAT32 has a 4 GB file limit."
+        },
+        {
+          "t": "BitLocker is enabled on the drive",
+          "c": false,
+          "w": "BitLocker encrypts volumes; it does not cap size at 2 TB."
+        },
+        {
+          "t": "The PC is running a 64-bit OS",
+          "c": false,
+          "w": "64-bit OSes fully support drives over 2 TB."
+        }
+      ]
+    },
+    {
+      "id": "c2-1.3-1",
+      "o": "1.3",
+      "q": "A technician added a new second SSD to a Windows PC. It appears in UEFI, but does not have a drive letter in File Explorer. Which GUI tool should be used to initialize and format it?",
+      "tr": "Windows disk partitioning tool.",
+      "opts": [
+        {
+          "t": "Disk Management (diskmgmt.msc)",
+          "c": true,
+          "w": "Disk Management initializes raw disks, creates partitions, and assigns drive letters."
+        },
+        {
+          "t": "Device Manager (devmgmt.msc)",
+          "c": false,
+          "w": "Device Manager manages hardware drivers, not partitions or drive letters."
+        },
+        {
+          "t": "Event Viewer (eventvwr.msc)",
+          "c": false,
+          "w": "Event Viewer displays system logs."
+        },
+        {
+          "t": "Performance Monitor (perfmon)",
+          "c": false,
+          "w": "Performance Monitor tracks real-time hardware counters."
+        }
+      ]
+    },
+    {
+      "id": "c2-1.4-1",
+      "o": "1.4",
+      "q": "An employee's Windows workstation crashed overnight. The technician wants to check the System and Application error logs to find the root cause. Which tool should they open?",
+      "tr": "Where Windows logs live.",
+      "opts": [
+        {
+          "t": "Event Viewer",
+          "c": true,
+          "w": "Event Viewer (eventvwr.msc) records System, Application, and Security events and errors."
+        },
+        {
+          "t": "Services",
+          "c": false,
+          "w": "Services starts and stops background daemons."
+        },
+        {
+          "t": "Task Scheduler",
+          "c": false,
+          "w": "Task Scheduler manages automated recurring jobs."
+        },
+        {
+          "t": "System Configuration (msconfig)",
+          "c": false,
+          "w": "msconfig manages boot options and startup items."
+        }
+      ]
+    },
+    {
+      "id": "c2-1.5-1",
+      "o": "1.5",
+      "q": "A technician is in a Windows Command Prompt during a troubleshooting session and cannot remember the exact switches for the 'netstat' command. What is the FASTEST way to view the available switches?",
+      "tr": "CLI tradecraft: checking syntax in Windows CMD.",
+      "opts": [
+        {
+          "t": "netstat /?",
+          "c": true,
+          "w": "In Windows CMD, appending /? (or typing 'help') displays the exact allowed syntax and switches."
+        },
+        {
+          "t": "man netstat",
+          "c": false,
+          "w": "'man' is a Linux/macOS manual command, not standard Windows CMD."
+        },
+        {
+          "t": "netstat --version",
+          "c": false,
+          "w": "Does not list Windows command switches."
+        },
+        {
+          "t": "show netstat",
+          "c": false,
+          "w": "'show' is network switch/router syntax, not Windows CMD."
+        }
+      ]
+    },
+    {
+      "id": "c2-1.5-2",
+      "o": "1.5",
+      "q": "An administrator updated a Windows Group Policy on the domain controller and wants a workstation to apply the new security policy immediately without rebooting. Which command should be run?",
+      "tr": "Forcing Group Policy refresh.",
+      "opts": [
+        {
+          "t": "gpupdate /force",
+          "c": true,
+          "w": "gpupdate /force immediately re-applies all computer and user Group Policy settings."
+        },
+        {
+          "t": "gpresult /r",
+          "c": false,
+          "w": "gpresult displays currently applied policies, but does not apply new ones."
+        },
+        {
+          "t": "sfc /scannow",
+          "c": false,
+          "w": "SFC repairs corrupted Windows system files."
+        },
+        {
+          "t": "ipconfig /renew",
+          "c": false,
+          "w": "Renews the DHCP IP lease, not Group Policy."
+        }
+      ]
+    },
+    {
+      "id": "c2-1.5-3",
+      "o": "1.5",
+      "q": "A Windows workstation cannot reach a newly moved internal web server by name, though other PCs can. The technician suspects an outdated local DNS entry. Which command fixes this?",
+      "tr": "Clearing Windows DNS cache.",
+      "opts": [
+        {
+          "t": "ipconfig /flushdns",
+          "c": true,
+          "w": "Clears the local DNS resolver cache so the PC looks up the new IP."
+        },
+        {
+          "t": "ipconfig /release",
+          "c": false,
+          "w": "Drops the PC's DHCP IP address."
+        },
+        {
+          "t": "ping -t localhost",
+          "c": false,
+          "w": "Only tests the local loopback adapter."
+        },
+        {
+          "t": "chkdsk /f",
+          "c": false,
+          "w": "Checks the hard drive for file system errors."
+        }
+      ]
+    },
+    {
+      "id": "c2-1.5-4",
+      "o": "1.5",
+      "q": "A security analyst suspects a Windows PC has an unauthorized program communicating with an external IP on port 4444. Which command shows active connections along with the owning Process ID (PID)?",
+      "tr": "Checking active sockets + PIDs in Windows.",
+      "opts": [
+        {
+          "t": "netstat -ano",
+          "c": true,
+          "w": "-a shows all connections/listening ports, -n shows numeric IPs, and -o displays the owning PID."
+        },
+        {
+          "t": "nslookup -o",
+          "c": false,
+          "w": "nslookup queries DNS records."
+        },
+        {
+          "t": "tracert 4444",
+          "c": false,
+          "w": "tracert traces the router hops to a destination IP."
+        },
+        {
+          "t": "tasklist /flush",
+          "c": false,
+          "w": "Not a valid switch for viewing network connections."
+        }
+      ]
+    },
+    {
+      "id": "c2-1.6-1",
+      "o": "1.6",
+      "q": "A laptop user wants to close their lid at the end of the day so their open apps are saved to the SSD and the laptop uses ZERO battery overnight. Which power state should be configured?",
+      "tr": "Hibernate vs Sleep.",
+      "opts": [
+        {
+          "t": "Hibernate",
+          "c": true,
+          "w": "Hibernate writes RAM contents to the drive (hiberfil.sys) and powers off completely."
+        },
+        {
+          "t": "Sleep",
+          "c": false,
+          "w": "Sleep keeps RAM powered, which continues to drain battery."
+        },
+        {
+          "t": "Lock",
+          "c": false,
+          "w": "Lock only secures the screen while the laptop remains fully powered."
+        },
+        {
+          "t": "Restart",
+          "c": false,
+          "w": "Restart closes all open applications."
+        }
+      ]
+    },
+    {
+      "id": "c2-1.7-1",
+      "o": "1.7",
+      "q": "A traveling employee connects their Windows laptop to coffee shop Wi-Fi. Which Windows network profile should they select to hide the PC from other devices and block file sharing?",
+      "tr": "Public vs Private network profile.",
+      "opts": [
+        {
+          "t": "Public",
+          "c": true,
+          "w": "Public profile disables network discovery and file/printer sharing for untrusted networks."
+        },
+        {
+          "t": "Private",
+          "c": false,
+          "w": "Private profile enables network discovery and sharing for trusted home/office networks."
+        },
+        {
+          "t": "Domain",
+          "c": false,
+          "w": "Domain profile applies automatically only when connected to a corporate Active Directory domain."
+        },
+        {
+          "t": "Workgroup",
+          "c": false,
+          "w": "Workgroup is a peer-to-peer grouping, not a firewall network profile."
+        }
+      ]
+    },
+    {
+      "id": "c2-1.8-1",
+      "o": "1.8",
+      "q": "A macOS user wants full-disk encryption enabled on their MacBook Pro to protect company data if the laptop is stolen. Which built-in macOS feature should be turned on?",
+      "tr": "macOS disk encryption.",
+      "opts": [
+        {
+          "t": "FileVault",
+          "c": true,
+          "w": "FileVault is macOS's built-in full-disk encryption feature (equivalent to Windows BitLocker)."
+        },
+        {
+          "t": "Time Machine",
+          "c": false,
+          "w": "Time Machine is macOS's backup utility."
+        },
+        {
+          "t": "Keychain",
+          "c": false,
+          "w": "Keychain stores saved passwords and certificates."
+        },
+        {
+          "t": "Spotlight",
+          "c": false,
+          "w": "Spotlight is macOS's system-wide search tool."
+        }
+      ]
+    },
+    {
+      "id": "c2-1.9-1",
+      "o": "1.9",
+      "q": "A technician needs to make a Linux shell script named 'backup.sh' executable by the file owner. Which command should be used?",
+      "tr": "Linux file permissions CLI.",
+      "opts": [
+        {
+          "t": "chmod u+x backup.sh",
+          "c": true,
+          "w": "chmod modifies file permissions; u+x adds execute permission for the owner."
+        },
+        {
+          "t": "chown u+x backup.sh",
+          "c": false,
+          "w": "chown changes file ownership, not permissions."
+        },
+        {
+          "t": "grep +x backup.sh",
+          "c": false,
+          "w": "grep searches text inside files."
+        },
+        {
+          "t": "sudo apt install backup.sh",
+          "c": false,
+          "w": "apt installs software packages, not local permissions."
+        }
+      ]
+    },
+    {
+      "id": "c2-1.9-2",
+      "o": "1.9",
+      "q": "A Linux technician needs to find every line containing the word 'error' inside the file /var/log/syslog. Which command is BEST?",
+      "tr": "Searching text in Linux files.",
+      "opts": [
+        {
+          "t": "grep error /var/log/syslog",
+          "c": true,
+          "w": "grep searches files for matching text patterns."
+        },
+        {
+          "t": "pwd error /var/log/syslog",
+          "c": false,
+          "w": "pwd prints the current working directory."
+        },
+        {
+          "t": "ls -la /var/log/syslog",
+          "c": false,
+          "w": "ls lists file metadata, not file contents."
+        },
+        {
+          "t": "kill -9 /var/log/syslog",
+          "c": false,
+          "w": "kill terminates a running process by PID."
+        }
+      ]
+    },
+    {
+      "id": "c2-1.10-1",
+      "o": "1.10",
+      "q": "A standard Windows user tries to install an approved 64-bit engineering application on an older 32-bit Windows PC and the installer immediately fails. What is the MOST likely reason?",
+      "tr": "Architecture compatibility.",
+      "opts": [
+        {
+          "t": "A 64-bit application cannot run on a 32-bit operating system",
+          "c": true,
+          "w": "32-bit OSes cannot execute 64-bit applications (though 64-bit Windows can run most 32-bit apps)."
+        },
+        {
+          "t": "The monitor resolution is too low",
+          "c": false,
+          "w": "Display resolution does not prevent a 64-bit installer from launching."
+        },
+        {
+          "t": "The PC is missing a Wi-Fi card",
+          "c": false,
+          "w": "Architecture mismatch causes immediate failure regardless of networking."
+        },
+        {
+          "t": "The user did not enable Hibernate",
+          "c": false,
+          "w": "Power settings do not affect application architecture."
+        }
+      ]
+    },
+    {
+      "id": "c2-1.11-1",
+      "o": "1.11",
+      "q": "A company migrates to a cloud productivity suite and wants employees to log in once each morning to automatically access email, cloud drive, and chat apps. Which feature enables this?",
+      "tr": "Cloud authentication.",
+      "opts": [
+        {
+          "t": "Single Sign-On (SSO)",
+          "c": true,
+          "w": "SSO allows one authentication event to grant access across multiple connected cloud apps."
+        },
+        {
+          "t": "Disk Defragmentation",
+          "c": false,
+          "w": "Unrelated local HDD optimization."
+        },
+        {
+          "t": "DHCP Reservation",
+          "c": false,
+          "w": "Assigns a consistent IP address on a LAN."
+        },
+        {
+          "t": "Local Workgroup",
+          "c": false,
+          "w": "Used for small peer-to-peer LANs, not cloud identity."
+        }
+      ]
+    },
+    {
+      "id": "c2-2.1-1",
+      "o": "2.1",
+      "q": "A high-security data center installs a small entry room with two interlocking doors\u2014the inner door cannot open until the outer door closes and the visitor's badge is verified. What is this physical control called?",
+      "tr": "Physical security vestibule.",
+      "opts": [
+        {
+          "t": "Access control vestibule (mantrap)",
+          "c": true,
+          "w": "An access control vestibule prevents tailgating by trapping and verifying one entrant at a time."
+        },
+        {
+          "t": "Bollard",
+          "c": false,
+          "w": "Bollards are sturdy posts that stop vehicles from crashing into a building."
+        },
+        {
+          "t": "Cable lock",
+          "c": false,
+          "w": "Secures a single laptop to a desk."
+        },
+        {
+          "t": "Privacy screen",
+          "c": false,
+          "w": "Prevents shoulder surfing on a monitor."
+        }
+      ]
+    },
+    {
+      "id": "c2-2.1-2",
+      "o": "2.1",
+      "q": "Which of the following is a valid example of Multifactor Authentication (MFA)?",
+      "tr": "MFA requires two DIFFERENT factor types.",
+      "opts": [
+        {
+          "t": "A password and a fingerprint scan",
+          "c": true,
+          "w": "Combines 'something you know' (password) with 'something you are' (biometric)."
+        },
+        {
+          "t": "A password and a 4-digit PIN",
+          "c": false,
+          "w": "Both are 'something you know' (single factor)."
+        },
+        {
+          "t": "A password and a security question",
+          "c": false,
+          "w": "Both are 'something you know' (single factor)."
+        },
+        {
+          "t": "A smart card and a hardware USB token",
+          "c": false,
+          "w": "Both are 'something you have' (single factor)."
+        }
+      ]
+    },
+    {
+      "id": "c2-2.2-1",
+      "o": "2.2",
+      "q": "A user accesses a shared folder over the network. The Share permission is set to 'Change' and the NTFS permission is set to 'Read'. What can the user do?",
+      "tr": "Combining Share + NTFS permissions over a network.",
+      "opts": [
+        {
+          "t": "Only read files in the folder",
+          "c": true,
+          "w": "Over the network, the most restrictive permission between Share and NTFS wins (Read)."
+        },
+        {
+          "t": "Read and modify files in the folder",
+          "c": false,
+          "w": "NTFS Read restricts the Share Change permission."
+        },
+        {
+          "t": "Delete files in the folder",
+          "c": false,
+          "w": "Requires Modify/Change on both Share and NTFS."
+        },
+        {
+          "t": "Nothing; access is completely denied",
+          "c": false,
+          "w": "Neither permission is set to Deny, so Read is allowed."
+        }
+      ]
+    },
+    {
+      "id": "c2-2.2-2",
+      "o": "2.2",
+      "q": "A user wants to encrypt just one folder containing tax spreadsheets on a shared Windows NTFS drive without encrypting the entire disk. Which feature should they use?",
+      "tr": "EFS vs BitLocker.",
+      "opts": [
+        {
+          "t": "Encrypting File System (EFS)",
+          "c": true,
+          "w": "EFS encrypts individual files and folders on NTFS volumes."
+        },
+        {
+          "t": "BitLocker",
+          "c": false,
+          "w": "BitLocker encrypts an entire volume/drive."
+        },
+        {
+          "t": "User Account Control (UAC)",
+          "c": false,
+          "w": "UAC prompts for elevation; it does not encrypt files."
+        },
+        {
+          "t": "Windows Defender Firewall",
+          "c": false,
+          "w": "Filters network traffic, not stored files."
+        }
+      ]
+    },
+    {
+      "id": "c2-2.3-1",
+      "o": "2.3",
+      "q": "A company wants the strongest modern wireless encryption standard for its new Wi-Fi 6E access points to prevent offline dictionary attacks. Which protocol should be selected?",
+      "tr": "Strongest Wi-Fi security protocol.",
+      "opts": [
+        {
+          "t": "WPA3",
+          "c": true,
+          "w": "WPA3 uses Simultaneous Authentication of Equals (SAE) to block offline password-guessing attacks."
+        },
+        {
+          "t": "WEP",
+          "c": false,
+          "w": "WEP is legacy and can be cracked in minutes."
+        },
+        {
+          "t": "WPA (TKIP)",
+          "c": false,
+          "w": "TKIP is deprecated and vulnerable."
+        },
+        {
+          "t": "Open with hidden SSID",
+          "c": false,
+          "w": "Hiding an SSID provides no encryption; traffic is still cleartext."
+        }
+      ]
+    },
+    {
+      "id": "c2-2.4-1",
+      "o": "2.4",
+      "q": "A workstation's antivirus finds nothing, yet an analyst discovers malware that modified OS kernel files to hide its running processes and files from detection. What type of malware is this?",
+      "tr": "Kernel-hiding malware.",
+      "opts": [
+        {
+          "t": "Rootkit",
+          "c": true,
+          "w": "Rootkits embed deep in the OS/kernel to conceal their presence from standard OS tools and AV."
+        },
+        {
+          "t": "Adware",
+          "c": false,
+          "w": "Adware displays unwanted advertisements."
+        },
+        {
+          "t": "Spyware",
+          "c": false,
+          "w": "Spyware collects user activity but does not specifically modify the kernel to hide."
+        },
+        {
+          "t": "Ransomware",
+          "c": false,
+          "w": "Ransomware loudly announces itself by encrypting files and demanding payment."
+        }
+      ]
+    },
+    {
+      "id": "c2-2.5-1",
+      "o": "2.5",
+      "q": "An attacker calls a company's accounting clerk pretending to be the IT Help Desk and asks the clerk to read back a 6-digit MFA code to 'verify their account.' What type of attack is this?",
+      "tr": "Voice social engineering.",
+      "opts": [
+        {
+          "t": "Vishing",
+          "c": true,
+          "w": "Voice phishing (vishing) uses phone calls to deceive targets into revealing credentials or codes."
+        },
+        {
+          "t": "Smishing",
+          "c": false,
+          "w": "Smishing uses SMS text messages."
+        },
+        {
+          "t": "Tailgating",
+          "c": false,
+          "w": "Tailgating is physically following someone through a locked door."
+        },
+        {
+          "t": "Shoulder surfing",
+          "c": false,
+          "w": "Looking over someone's shoulder to see their screen or PIN."
+        }
+      ]
+    },
+    {
+      "id": "c2-2.6-1",
+      "o": "2.6",
+      "q": "A technician confirmed a Windows workstation is infected with malware and unplugged its Ethernet cable. According to CompTIA best practices, what should the technician do NEXT?",
+      "tr": "CompTIA 7-step malware removal sequence.",
+      "opts": [
+        {
+          "t": "Disable System Restore",
+          "c": true,
+          "w": "Step 3 (immediately after Quarantine) is Disable System Restore so malware cannot persist in restore points."
+        },
+        {
+          "t": "Educate the end user",
+          "c": false,
+          "w": "User education is the final step (Step 7), after remediation."
+        },
+        {
+          "t": "Re-enable System Restore",
+          "c": false,
+          "w": "That happens in Step 6, after the system is clean."
+        },
+        {
+          "t": "Schedule automatic scans",
+          "c": false,
+          "w": "That happens in Step 5, after remediation."
+        }
+      ]
+    },
+    {
+      "id": "c2-2.6-2",
+      "o": "2.6",
+      "q": "After successfully removing malware, updating Windows, and re-enabling System Restore with a clean restore point, what is the FINAL step in CompTIA's malware removal process?",
+      "tr": "Step 7 of CompTIA malware removal.",
+      "opts": [
+        {
+          "t": "Educate the end user",
+          "c": true,
+          "w": "Step 7 is educating the user on how the infection happened and how to avoid it in the future."
+        },
+        {
+          "t": "Quarantine the system",
+          "c": false,
+          "w": "Quarantine is Step 2, at the start of the process."
+        },
+        {
+          "t": "Disable System Restore",
+          "c": false,
+          "w": "That is Step 3, before remediation."
+        },
+        {
+          "t": "Format the BIOS",
+          "c": false,
+          "w": "Not part of the 7-step process."
+        }
+      ]
+    },
+    {
+      "id": "c2-2.7-1",
+      "o": "2.7",
+      "q": "An office wants to prevent malware on found USB flash drives from automatically launching when plugged into Windows workstations. Which hardening step should be applied?",
+      "tr": "Workstation USB hardening.",
+      "opts": [
+        {
+          "t": "Disable AutoRun / AutoPlay",
+          "c": true,
+          "w": "Disabling AutoRun/AutoPlay stops removable media from automatically executing code when inserted."
+        },
+        {
+          "t": "Disable UAC",
+          "c": false,
+          "w": "Disabling UAC weakens Windows security."
+        },
+        {
+          "t": "Enable Guest account",
+          "c": false,
+          "w": "Enabling Guest weakens security."
+        },
+        {
+          "t": "Enable UPnP",
+          "c": false,
+          "w": "UPnP is a router setting, not a USB control."
+        }
+      ]
+    },
+    {
+      "id": "c2-2.8-1",
+      "o": "2.8",
+      "q": "A sales representative leaves their company-owned smartphone in an airport taxi. Which MDM feature should IT trigger IMMEDIATELY to protect corporate email and files?",
+      "tr": "Lost mobile device response.",
+      "opts": [
+        {
+          "t": "Remote wipe",
+          "c": true,
+          "w": "Remote wipe erases corporate data (or the entire device) as soon as it connects to a network."
+        },
+        {
+          "t": "Screen calibration",
+          "c": false,
+          "w": "Adjusts touch accuracy only."
+        },
+        {
+          "t": "Sideloading",
+          "c": false,
+          "w": "Installs apps outside official stores; increases risk."
+        },
+        {
+          "t": "Bluetooth pairing",
+          "c": false,
+          "w": "Only works within ~30 feet."
+        }
+      ]
+    },
+    {
+      "id": "c2-2.9-1",
+      "o": "2.9",
+      "q": "A company must sanitize decommissioned NVMe SSDs containing sensitive payroll records so the data is completely unrecoverable. Which method is BEST?",
+      "tr": "SSD vs HDD destruction.",
+      "opts": [
+        {
+          "t": "Shred or physically crush the drives",
+          "c": true,
+          "w": "Physical destruction guarantees data on flash/SSD media cannot be recovered."
+        },
+        {
+          "t": "Run the drives through a degausser",
+          "c": false,
+          "w": "Degaussing only works on magnetic media (HDDs/tapes), not SSDs."
+        },
+        {
+          "t": "Perform a quick format in Disk Management",
+          "c": false,
+          "w": "A quick format only removes file pointers; data can be recovered."
+        },
+        {
+          "t": "Delete the files and empty the Recycle Bin",
+          "c": false,
+          "w": "Data remains on the drive until overwritten or destroyed."
+        }
+      ]
+    },
+    {
+      "id": "c2-2.10-1",
+      "o": "2.10",
+      "q": "A technician is hardening a new SOHO wireless router for a 5-person law office. Which TWO actions are MOST important? (Choose the BEST combined answer)",
+      "tr": "SOHO router hardening basics.",
+      "opts": [
+        {
+          "t": "Change the default admin password and disable WPS/UPnP",
+          "c": true,
+          "w": "Changing default credentials prevents instant takeover, and disabling WPS/UPnP closes major SOHO attack vectors."
+        },
+        {
+          "t": "Enable WPS and downgrade Wi-Fi to WEP",
+          "c": false,
+          "w": "Both actions severely weaken security."
+        },
+        {
+          "t": "Broadcast an open network and disable the firewall",
+          "c": false,
+          "w": "Leaves the office completely exposed."
+        },
+        {
+          "t": "Leave default admin credentials so IT never forgets them",
+          "c": false,
+          "w": "Default credentials are publicly known and exploited first."
+        }
+      ]
+    },
+    {
+      "id": "c2-2.11-1",
+      "o": "2.11",
+      "q": "A user visits their bank's website and sees a full-page browser warning stating the SSL/TLS certificate is expired and untrusted. What should the user do?",
+      "tr": "Browser certificate warning.",
+      "opts": [
+        {
+          "t": "Stop, do not enter credentials, and verify the URL and system clock",
+          "c": true,
+          "w": "An untrusted certificate can indicate a Man-in-the-Middle attack or spoofed site (or an incorrect PC date/time)."
+        },
+        {
+          "t": "Click 'Proceed anyway' and log in quickly",
+          "c": false,
+          "w": "Risks handing credentials directly to an attacker."
+        },
+        {
+          "t": "Disable the browser pop-up blocker",
+          "c": false,
+          "w": "Unrelated to TLS certificate validation."
+        },
+        {
+          "t": "Install a free toolbar extension",
+          "c": false,
+          "w": "Increases risk and does not fix certificate trust."
+        }
+      ]
+    },
+    {
+      "id": "c2-3.1-1",
+      "o": "3.1",
+      "q": "A Windows PC displays a Blue Screen of Death (BSOD) every time it tries to boot after a technician installed a third-party network driver. What should the technician do FIRST?",
+      "tr": "Recovering from a bad Windows driver.",
+      "opts": [
+        {
+          "t": "Boot into Safe Mode and roll back the network driver",
+          "c": true,
+          "w": "Safe Mode loads minimal default drivers so you can safely roll back or uninstall the bad driver."
+        },
+        {
+          "t": "Perform a clean install of Windows",
+          "c": false,
+          "w": "Too destructive before trying Safe Mode and driver rollback."
+        },
+        {
+          "t": "Replace the motherboard",
+          "c": false,
+          "w": "The problem started right after a driver install, pointing to software."
+        },
+        {
+          "t": "Disable Windows Firewall",
+          "c": false,
+          "w": "Firewall rules do not cause driver BSODs."
+        }
+      ]
+    },
+    {
+      "id": "c2-3.1-2",
+      "o": "3.1",
+      "q": "Windows boots slowly and several built-in utilities crash with missing DLL errors. Which command-line tool should the technician run FIRST to scan and repair protected Windows system files?",
+      "tr": "Repairing corrupted Windows OS files.",
+      "opts": [
+        {
+          "t": "sfc /scannow",
+          "c": true,
+          "w": "System File Checker scans all protected Windows files and replaces corrupted versions."
+        },
+        {
+          "t": "ipconfig /all",
+          "c": false,
+          "w": "Displays network adapter settings."
+        },
+        {
+          "t": "format c:",
+          "c": false,
+          "w": "Erases the drive."
+        },
+        {
+          "t": "gpresult /r",
+          "c": false,
+          "w": "Shows applied Group Policies."
+        }
+      ]
+    },
+    {
+      "id": "c2-3.2-1",
+      "o": "3.2",
+      "q": "A single messaging app on a smartphone freezes every time it opens, while all other apps work fine. What should the user try FIRST?",
+      "tr": "Mobile app troubleshooting order.",
+      "opts": [
+        {
+          "t": "Force close the app and clear its cache",
+          "c": true,
+          "w": "Force closing and clearing cache is the fastest, least disruptive fix for a single misbehaving app."
+        },
+        {
+          "t": "Perform a factory reset on the phone",
+          "c": false,
+          "w": "Factory reset wipes everything and is always the last resort."
+        },
+        {
+          "t": "Replace the smartphone battery",
+          "c": false,
+          "w": "Other apps work fine, so this is not a battery issue."
+        },
+        {
+          "t": "Swap the SIM card",
+          "c": false,
+          "w": "SIM cards handle cellular service, not app freezes."
+        }
+      ]
+    },
+    {
+      "id": "c2-3.3-1",
+      "o": "3.3",
+      "q": "Since installing a free game from an unofficial website, a user's Android phone runs hot, drains its battery in 3 hours, and shows full-screen ads on the home screen. What is the MOST likely cause?",
+      "tr": "Signs of mobile malware.",
+      "opts": [
+        {
+          "t": "Malware from the sideloaded app",
+          "c": true,
+          "w": "Sideloaded apps bypass official store checks; heat, battery drain, and pop-ups are classic mobile malware symptoms."
+        },
+        {
+          "t": "A broken digitizer",
+          "c": false,
+          "w": "Digitizers affect touch input, not ads or battery drain."
+        },
+        {
+          "t": "Weak Wi-Fi signal",
+          "c": false,
+          "w": "Does not generate home-screen advertisements."
+        },
+        {
+          "t": "Location services turned off",
+          "c": false,
+          "w": "Turning off GPS actually saves battery."
+        }
+      ]
+    },
+    {
+      "id": "c2-3.4-1",
+      "o": "3.4",
+      "q": "On one Windows PC, typing any antivirus vendor's website into Chrome redirects to a blank page, while other PCs on the same network load those sites normally. Where should the technician check?",
+      "tr": "Local browser redirection.",
+      "opts": [
+        {
+          "t": "The local Windows hosts file and browser proxy settings",
+          "c": true,
+          "w": "Malware often edits the local hosts file or sets a rogue proxy to block security websites."
+        },
+        {
+          "t": "The ISP's fiber ONT",
+          "c": false,
+          "w": "Other PCs on the same network work fine."
+        },
+        {
+          "t": "The PC's power supply wattage",
+          "c": false,
+          "w": "Power supplies do not redirect specific websites."
+        },
+        {
+          "t": "The monitor's refresh rate",
+          "c": false,
+          "w": "Display settings do not affect web routing."
+        }
+      ]
+    },
+    {
+      "id": "c2-4.1-1",
+      "o": "4.1",
+      "q": "A help desk wants every technician to follow the exact same 10-step checklist when onboarding a new employee. What type of document should be created?",
+      "tr": "IT documentation types.",
+      "opts": [
+        {
+          "t": "Standard Operating Procedure (SOP)",
+          "c": true,
+          "w": "An SOP provides standardized, repeatable step-by-step instructions for routine tasks."
+        },
+        {
+          "t": "Acceptable Use Policy (AUP)",
+          "c": false,
+          "w": "Defines allowed vs prohibited user behavior."
+        },
+        {
+          "t": "Non-Disclosure Agreement (NDA)",
+          "c": false,
+          "w": "Legal confidentiality contract."
+        },
+        {
+          "t": "Service-Level Agreement (SLA)",
+          "c": false,
+          "w": "Defines uptime and response-time guarantees."
+        }
+      ]
+    },
+    {
+      "id": "c2-4.2-1",
+      "o": "4.2",
+      "q": "An administrator is preparing to upgrade a critical payroll server over the weekend. Which change management document ensures the server can be restored if the upgrade fails?",
+      "tr": "Change management terminology.",
+      "opts": [
+        {
+          "t": "Rollback (backout) plan",
+          "c": true,
+          "w": "A rollback/backout plan defines the exact steps to return to the last known good state."
+        },
+        {
+          "t": "Risk analysis",
+          "c": false,
+          "w": "Identifies potential impacts, but does not provide restoration steps."
+        },
+        {
+          "t": "End-user acceptance",
+          "c": false,
+          "w": "Confirms users are satisfied after the change."
+        },
+        {
+          "t": "Scope of change",
+          "c": false,
+          "w": "Defines what systems are affected, not how to undo it."
+        }
+      ]
+    },
+    {
+      "id": "c2-4.3-1",
+      "o": "4.3",
+      "q": "A company runs a Full backup every Sunday and a Differential backup Monday through Saturday. If the server crashes on Thursday morning, which backups are needed to restore it?",
+      "tr": "Differential restore chain.",
+      "opts": [
+        {
+          "t": "Sunday's Full backup and Wednesday's Differential backup",
+          "c": true,
+          "w": "A Differential backup contains all changes since the last Full, so you only need the Full + the most recent Differential."
+        },
+        {
+          "t": "Sunday's Full plus Monday, Tuesday, and Wednesday backups",
+          "c": false,
+          "w": "That describes restoring an Incremental backup chain."
+        },
+        {
+          "t": "Only Wednesday's Differential backup",
+          "c": false,
+          "w": "A Differential does not contain unchanged files from Sunday's Full."
+        },
+        {
+          "t": "Only Sunday's Full backup",
+          "c": false,
+          "w": "That would lose Monday\u2013Wednesday's data."
+        }
+      ]
+    },
+    {
+      "id": "c2-4.4-1",
+      "o": "4.4",
+      "q": "A technician needs to know the proper safety gear and disposal method for a leaking chemical cleaner in the server room. Which document should they consult?",
+      "tr": "Hazardous material safety doc.",
+      "opts": [
+        {
+          "t": "Safety Data Sheet (SDS)",
+          "c": true,
+          "w": "An SDS (formerly MSDS) details safe handling, PPE, first aid, and disposal for hazardous materials."
+        },
+        {
+          "t": "Acceptable Use Policy (AUP)",
+          "c": false,
+          "w": "Covers IT usage rules, not chemical safety."
+        },
+        {
+          "t": "Network Topology Diagram",
+          "c": false,
+          "w": "Maps network devices and cabling."
+        },
+        {
+          "t": "End-User License Agreement (EULA)",
+          "c": false,
+          "w": "Covers software licensing."
+        }
+      ]
+    },
+    {
+      "id": "c2-4.5-1",
+      "o": "4.5",
+      "q": "A small office experiences frequent 2-minute power outages that corrupt open database files. Which device should be installed on the server?",
+      "tr": "UPS vs Surge Suppressor.",
+      "opts": [
+        {
+          "t": "Uninterruptible Power Supply (UPS)",
+          "c": true,
+          "w": "A UPS provides battery backup during blackouts so systems stay up or shut down cleanly."
+        },
+        {
+          "t": "Surge suppressor",
+          "c": false,
+          "w": "Protects only against voltage spikes, not power outages."
+        },
+        {
+          "t": "ESD mat",
+          "c": false,
+          "w": "Prevents static shocks during repairs."
+        },
+        {
+          "t": "KVM switch",
+          "c": false,
+          "w": "Shares one keyboard/video/mouse across servers."
+        }
+      ]
+    },
+    {
+      "id": "c2-4.6-1",
+      "o": "4.6",
+      "q": "While transferring files off a retiring employee's laptop, a technician discovers clearly prohibited/illegal material. What should the technician do FIRST?",
+      "tr": "Prohibited content incident response.",
+      "opts": [
+        {
+          "t": "Stop, preserve the evidence, document it, and report through the proper chain of command",
+          "c": true,
+          "w": "Preserving evidence and maintaining chain of custody while escalating is mandatory."
+        },
+        {
+          "t": "Delete the files immediately so nobody else sees them",
+          "c": false,
+          "w": "Deleting files destroys evidence."
+        },
+        {
+          "t": "Copy the files to a personal flash drive to show coworkers",
+          "c": false,
+          "w": "Violates privacy, chain of custody, and potentially the law."
+        },
+        {
+          "t": "Call the employee to ask where the files came from",
+          "c": false,
+          "w": "Never tip off or confront the user."
+        }
+      ]
+    },
+    {
+      "id": "c2-4.7-1",
+      "o": "4.7",
+      "q": "An angry executive calls the help desk yelling that their email is down before a board meeting. How should the technician respond FIRST?",
+      "tr": "Professionalism & de-escalation.",
+      "opts": [
+        {
+          "t": "Stay calm, listen without interrupting, acknowledge the urgency, and begin troubleshooting",
+          "c": true,
+          "w": "Active listening, empathy, and calm ownership de-escalate tense situations."
+        },
+        {
+          "t": "Tell them to calm down before you will help them",
+          "c": false,
+          "w": "Escalates the conflict."
+        },
+        {
+          "t": "Explain in deep technical jargon why the Exchange server failed",
+          "c": false,
+          "w": "Avoid jargon; focus on resolving their issue."
+        },
+        {
+          "t": "Put them on hold for 15 minutes until they cool off",
+          "c": false,
+          "w": "Unprofessional and increases frustration."
+        }
+      ]
+    },
+    {
+      "id": "c2-4.8-1",
+      "o": "4.8",
+      "q": "A technician sees a file named 'deploy_users.ps1' in an admin folder. Which scripting language was used to write this file?",
+      "tr": "Scripting file extensions.",
+      "opts": [
+        {
+          "t": "PowerShell",
+          "c": true,
+          "w": ".ps1 is the standard file extension for Windows PowerShell scripts."
+        },
+        {
+          "t": "Python",
+          "c": false,
+          "w": "Python scripts use .py."
+        },
+        {
+          "t": "Bash",
+          "c": false,
+          "w": "Bash shell scripts use .sh."
+        },
+        {
+          "t": "JavaScript",
+          "c": false,
+          "w": "JavaScript files use .js."
+        }
+      ]
+    },
+    {
+      "id": "c2-4.9-1",
+      "o": "4.9",
+      "q": "A help desk technician needs to view and control a remote user's macOS and Linux desktops using a cross-platform graphical tool. Which technology is designed for this?",
+      "tr": "Cross-platform remote GUI.",
+      "opts": [
+        {
+          "t": "VNC",
+          "c": true,
+          "w": "Virtual Network Computing (VNC) provides cross-platform graphical desktop sharing."
+        },
+        {
+          "t": "SSH",
+          "c": false,
+          "w": "SSH is command-line only by default."
+        },
+        {
+          "t": "Telnet",
+          "c": false,
+          "w": "Unencrypted command-line only."
+        },
+        {
+          "t": "FTP",
+          "c": false,
+          "w": "Transfers files; does not share a desktop."
+        }
+      ]
+    },
+    {
+      "id": "c2-4.10-1",
+      "o": "4.10",
+      "q": "A technician asks a public AI chatbot for a Windows registry fix and the AI confidently invents a registry key that does not exist. What is this AI behavior called?",
+      "tr": "AI concepts & limitations.",
+      "opts": [
+        {
+          "t": "Hallucination",
+          "c": true,
+          "w": "AI hallucinations occur when a model generates plausible-sounding but fabricated or inaccurate information."
+        },
+        {
+          "t": "Degaussing",
+          "c": false,
+          "w": "Magnetic drive destruction."
+        },
+        {
+          "t": "Tailgating",
+          "c": false,
+          "w": "Physical social engineering attack."
+        },
+        {
+          "t": "Virtualization",
+          "c": false,
+          "w": "Running virtual machines on a hypervisor."
+        }
+      ]
+    }
+  ],
+  "labs": [
+    {
+      "id": "c2-cli-win",
+      "name": "Windows CLI & Networking Command Lab",
+      "objs": [
+        "1.5",
+        "1.7",
+        "3.1"
+      ],
+      "fric": "cli",
+      "url": "https://shanemckenney.github.io/A-Plus-Core-1-Simulations/",
+      "note": "Drill typing 'help' and '<cmd> /?' first, then practice ipconfig, netstat -ano, sfc /scannow, and gpupdate /force."
+    },
+    {
+      "id": "c2-cli-lin",
+      "name": "Linux Permissions & Terminal Lab",
+      "objs": [
+        "1.9"
+      ],
+      "fric": "cli",
+      "url": "https://shanemckenney.github.io/A-Plus-Core-1-Simulations/",
+      "note": "Practice ls -la, chmod, chown, grep, ps, and sudo using '--help' / 'man'."
+    },
+    {
+      "id": "c2-sec-perm",
+      "name": "Windows Share + NTFS Permissions Lab",
+      "objs": [
+        "2.2",
+        "2.7"
+      ],
+      "fric": "gui",
+      "url": "https://shanemckenney.github.io/A-Plus-Core-1-Simulations/",
+      "note": "Walk through Share vs NTFS effective permissions, BitLocker vs EFS, and UAC."
+    },
+    {
+      "id": "c2-malware",
+      "name": "7-Step Malware Removal & Hosts File Lab",
+      "objs": [
+        "2.4",
+        "2.6",
+        "3.4"
+      ],
+      "fric": "gui",
+      "url": "https://shanemckenney.github.io/A-Plus-Core-1-Simulations/",
+      "note": "Drill CompTIA's exact 7-step malware removal order and browser redirect/hosts file remediation."
+    },
+    {
+      "id": "c2-soho",
+      "name": "SOHO Router Security Hardening Lab",
+      "objs": [
+        "2.3",
+        "2.10"
+      ],
+      "fric": "gui",
+      "url": "https://shanemckenney.github.io/A-Plus-Core-1-Simulations/",
+      "note": "Practice changing default admin credentials, disabling WPS/UPnP, enabling WPA2/WPA3, and configuring a Guest network."
+    },
+    {
+      "id": "c2-change",
+      "name": "Change Management & Backup Recovery Drill",
+      "objs": [
+        "4.2",
+        "4.3",
+        "4.6"
+      ],
+      "fric": "gui",
+      "url": "https://shanemckenney.github.io/A-Plus-Core-1-Simulations/",
+      "note": "Review CAB approvals, rollback plans, Incremental vs Differential restores, and incident response."
+    }
+  ]
+}
